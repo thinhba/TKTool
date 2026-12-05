@@ -1,0 +1,101 @@
+/* Hình minh họa nhỏ (mục Điểm đặc biệt, Cài đặt) */
+.sp .art text, .ins .art text { font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; }
+.art .cap { font-size: 10.5px; fill: #64748B; }
+
+/* 1. liên kết */
+.pane rect { fill: #212830; }
+.pane text { font-size: 10px; fill: #C9D2DC; font-weight: 600; }
+.ln-r { fill: none; stroke: #FF5A52; stroke-width: 2; }
+.ln-g { fill: none; stroke: #62D26F; stroke-width: 1.5; }
+.ln-w { fill: none; stroke: #E6EBF0; stroke-width: 1.2; }
+.ln-o { fill: none; stroke: #FFA94D; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.h-r { fill: #212830; stroke: #FF5A52; stroke-width: 2; }
+.ln-flow { fill: none; stroke: #1565C0; stroke-width: 2.2; stroke-dasharray: 3 5; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -16; } }
+.a-bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* 2. dữ liệu trong DWG */
+.dwg path { fill: #fff; stroke: #1565C0; stroke-width: 2; }
+.dwg .fold { fill: #E8F1FC; }
+.dwg .dwgt { font-size: 22px; font-weight: 800; fill: #1565C0; }
+.chipflow rect { fill: #fff; stroke: #CBD5E1; }
+.chipflow text { font-size: 10.5px; fill: #334155; text-anchor: middle; font-weight: 600; }
+.chipflow g { animation: chipIn 6s ease-in-out infinite; }
+.chipflow .c2 { animation-delay: .5s; } .chipflow .c3 { animation-delay: 1s; } .chipflow .c4 { animation-delay: 1.5s; }
+@keyframes chipIn {
+  0%, 10% { transform: translateX(0); opacity: 1; }
+  40% { transform: translateX(150px) scale(.6); opacity: 0; }
+  41%, 70% { transform: translateX(0); opacity: 0; }
+  85%, 100% { transform: translateX(0); opacity: 1; }
+}
+
+/* 3. biểu tượng TkTool mở AutoCAD */
+.desk { fill: #EAF0F6; }
+.icon-tk rect { fill: #212830; }
+.icon-tk text { font-size: 14px; font-weight: 800; fill: #fff; }
+.icon-tk text.cap { font-size: 10px; fill: #334155; font-weight: 600; }
+.dbl { fill: none; stroke: #1565C0; stroke-width: 2; opacity: 0; transform-origin: 46px 50px; animation: dbl 5s ease-out infinite; }
+.ins .dbl { transform-origin: 60px 50px; }
+@keyframes dbl { 0%, 8% { opacity: 0; transform: scale(.4); } 12% { opacity: 1; } 22% { opacity: 0; transform: scale(1.2); } 100% { opacity: 0; } }
+.acadwin { animation: winUp 5s ease-out infinite; transform-origin: 212px 86px; }
+.acadwin > rect { fill: #212830; }
+.acadwin .bar { fill: #2B323B; }
+.acadwin .tb { fill: #E3E8EE; }
+.acadwin .pl { fill: #EEF2F6; }
+.acadwin .tbi rect { fill: #B9C4D2; }
+@keyframes winUp { 0%, 20% { opacity: 0; transform: scale(.85); } 32%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+/* 4. cửa sổ hướng dẫn */
+.gw { fill: #fff; stroke: #CBD5E1; }
+.gbar { fill: #0E1726; }
+.gtit { font-size: 10px; fill: #fff; font-weight: 600; }
+.gside rect { fill: #F1F5F9; }
+.gside rect.on { fill: #1565C0; }
+.gcv { fill: #212830; }
+.a-draw { stroke-dasharray: 200; animation: drawLoop 4s ease-in-out infinite; }
+@keyframes drawLoop { 0% { stroke-dashoffset: 200; } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -200; } }
+.gdots circle { fill: #CBD5E1; animation: dotStep 4s steps(1) infinite; }
+.gdots circle:nth-child(2) { animation-delay: 1s; } .gdots circle:nth-child(3) { animation-delay: 2s; } .gdots circle:nth-child(4) { animation-delay: 3s; }
+@keyframes dotStep { 0%, 24% { fill: #1565C0; } 25%, 100% { fill: #CBD5E1; } }
+
+/* 5. tiêu chuẩn cạnh ô nhập */
+.fld rect { fill: #fff; stroke: #CBD5E1; }
+.fld .val { font-size: 12px; fill: #0E1726; font-family: "JetBrains Mono", Consolas, monospace; }
+.fld .q { fill: #E8F1FC; stroke: #1565C0; }
+.fld .qt { font-size: 13px; fill: #1565C0; font-weight: 800; }
+.tipcard { animation: tipIn 5s ease-in-out infinite; }
+.tipcard rect { fill: #0E1726; }
+.tipcard .tt { font-size: 11px; fill: #4FB3F6; font-weight: 700; }
+.tipcard .td { font-size: 10px; fill: #CBD5E1; }
+@keyframes tipIn { 0%, 15% { opacity: 0; transform: translateY(8px); } 25%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* 6. phiên bản AutoCAD */
+.yrs rect { fill: #fff; stroke: #CBD5E1; }
+.yrs text { font-size: 10.5px; fill: #334155; text-anchor: middle; font-weight: 600; }
+.yrs .n8 rect { stroke: #1565C0; fill: #E8F1FC; }
+.brk { fill: none; stroke: #94A3B8; stroke-width: 1.2; }
+.toast { animation: toast 5s ease-in-out infinite; }
+.toast rect { fill: #0E1726; }
+.toast circle { fill: #E53935; }
+.toast .tt { font-size: 11px; fill: #fff; font-weight: 700; }
+.toast .td { font-size: 9.5px; fill: #A9B6C4; }
+@keyframes toast { 0%, 20% { opacity: 0; transform: translateY(10px); } 30%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Cài đặt */
+.ib { fill: #1565C0; }
+.iw { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ibt { font-size: 12px; fill: #fff; font-weight: 700; }
+.i-drop { animation: drop 3s ease-in-out infinite; }
+.if { fill: #fff; stroke: #CBD5E1; }
+.ift { font-size: 10px; fill: #334155; font-family: "JetBrains Mono", Consolas, monospace; }
+@keyframes drop { 0%, 20% { opacity: 0; transform: translateY(-16px); } 40%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.iwin { fill: #fff; stroke: #CBD5E1; }
+.it { font-size: 11px; fill: #0E1726; font-weight: 700; }
+.is { font-size: 9.5px; fill: #64748B; }
+.ip0 { fill: #E2E8F0; }
+.ip { fill: #2E7D32; transform-origin: 64px 62px; animation: prog 3.5s ease-in-out infinite; }
+@keyframes prog { 0% { transform: scaleX(0); } 75%, 100% { transform: scaleX(1); } }
+.iarr { fill: none; stroke: #94A3B8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ins .tb { fill: #E3E8EE; } .ins .pl { fill: #EEF2F6; }
+.ins .icon-tk text { font-size: 14px; }
