@@ -1,6 +1,18 @@
-[ver]1.0.17[/ver]
-[date]03.12.2026[/date]
+[ver]1.0.18[/ver]
+[date]07.12.2026[/date]
 [info]
+07.12.2026: v.1.018
+- Tính năng mới: 
++ Copy thiết kế ra bản vẽ khác (M.Cắt->Thiết kế->N.Cao)
++ Google street view trực tiếp từ bản vẽ (tab GGMap)
++ Đảo chiều tuyến file NTD (DLBD->Công cụ) bổ sung thao tác hàng loạt trong bảng
++ Làm lại toàn bộ tính năng Thoát nước theo hướng dễ thao tác hơn
++ Bổ sung mã đối tượng mới để tính toàn bộ TKTN (thay vì phải chọn từng đối tượng)
++ Bổ sung Đứt thước lý trình theo cọc Km (Trắc dọc)
+- Sửa lỗi:
++ Lỗi mã đối tượng đường địa chất, lỗi tính diện tích
++ Lỗi không cho nhập độ dốc = 0 của San nền
++ Lỗi không mở rộng trắc ngang khi chưa có số liệu
 03.12.2026: v1.0.17
 - Thêm nút tạo Đường bao địa hình (tab DLBĐ)
 - Cập nhật tính năng bố trí Đường cong đứng linh hoạt hơn
@@ -57,6 +69,6 @@
 12.11.2026: thêm tính năng San nền, chỉnh sửa lỗi tính năng tạo file NTD từ bản vẽ trắc dọc - trắc ngang
 08.11.2026: phát hành phiên bản đầu tiên của TKTool, tool đã hỗ trợ đầy đủ các tính năng cần thiết và nâng cao để thiết kế tuyến đường hoàn chỉnh. Thử nghiệm, chưa thu phí
 [/info]
-[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe[/url]
-[sha256]3d5de0a548e269f4f848a5447b2c47afb422dfbc238b122de829231e88ec9af2[/sha256]
-[sig]8/55p9pwajoPQFzHrUCPa+PPAZOuTj4Kf5iSTVmWqdGt9g2ljnVarlvGplAfP0LB2IzAZDfSOT2v/PYEMSsFAA==[/sig]
+[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.18.exe[/url]
+[sha256]908ec6cfe3f01342b9bae56f0fd23c5139a3ed99271d381b9fa37ecf443e4e54[/sha256]
+[sig]+hV7FpYKRl8mHSsph1NMrA+mLjiZIjBn1jjSdAcxeaImjheEVOPK4rhw7Os7CcuLtSbnmnpFO7O/zLMNve9/mA==[/sig]
