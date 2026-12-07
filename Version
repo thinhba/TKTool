@@ -9,6 +9,7 @@
 + Làm lại toàn bộ tính năng Thoát nước theo hướng dễ thao tác hơn
 + Bổ sung mã đối tượng mới để tính toàn bộ TKTN (thay vì phải chọn từng đối tượng)
 + Bổ sung Đứt thước lý trình theo cọc Km (Trắc dọc)
++ Bổ sung Vẽ mặt bằng taluy (3DView->Mặt bằng tuyến)
 - Sửa lỗi:
 + Lỗi mã đối tượng đường địa chất, lỗi tính diện tích
 + Lỗi không cho nhập độ dốc = 0 của San nền
@@ -71,4 +72,4 @@
 [/info]
 [url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.18.exe[/url]
 [sha256]908ec6cfe3f01342b9bae56f0fd23c5139a3ed99271d381b9fa37ecf443e4e54[/sha256]
-[sig]+hV7FpYKRl8mHSsph1NMrA+mLjiZIjBn1jjSdAcxeaImjheEVOPK4rhw7Os7CcuLtSbnmnpFO7O/zLMNve9/mA==[/sig]
+[sig]HbioFbgMOfsdMvlnRQV/Wj/mOkuIGnF4bshJtQCkXo9wFsyfjNP/K6aVh3oeQZt+2quHmim8pNZKdqjGO+sj9g==[/sig]
