@@ -1,7 +1,7 @@
 [ver]1.0.19[/ver]
 [date]11.12.2026[/date]
 [info]
-11.12.2026: v.1.019
+11.12.2026: v1.0.19
 - Tính năng mới: 
 + Thiết kế rãnh xây (tab Th.Nước)
 + Đường đỏ trắc dọc cân bằng đào đắp
@@ -15,7 +15,7 @@
 + Lỗi đứt thước lý trình
 + Lỗi Street View không khởi động được
 + Sửa một số lỗi do anh em báo cáo mà mình không nhớ hết được ^_^
-07.12.2026: v.1.018
+07.12.2026: v1.0.18
 - Tính năng mới: 
 + Copy thiết kế ra bản vẽ khác (M.Cắt->Thiết kế->N.Cao)
 + Google street view trực tiếp từ bản vẽ (tab GGMap)
@@ -86,4 +86,4 @@
 [/info]
 [url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.19.exe[/url]
 [sha256]fbad1d0394e9e38477c7d557afef2f7ea94855a2297dc71fa8de70111b244da8[/sha256]
-[sig]qlVNbbcWLPOCHf36UkrCyTBsO3005jpl/1EC3euIMLoWp1s8giGH4Gg7RUjGjBUUuUlBzThsgaa78/DOrys/GQ==[/sig]
+[sig]4HOJeefhg8Nzo9ZVdNAfLSf1XXx58ibO4CuOKLEMRIQ5vrcqo/POSvXhMbFrHVizUSxDCjxeT8Ji5eGCm13wnA==[/sig]
