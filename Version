@@ -1,6 +1,18 @@
-[ver]1.0.18[/ver]
-[date]07.12.2026[/date]
+[ver]1.0.19[/ver]
+[date]11.12.2026[/date]
 [info]
+11.12.2026: v.1.019
+- Tính năng mới: 
++ Thiết kế rãnh xây (tab Th.Nước)
++ Đường đỏ trắc dọc cân bằng đào đắp
++ Mã địa vật và đường cũ vẽ từ file NTD, TDTN. Xuất số liệu tuyến, chuyển đổi file cũng nhận mã địa vật.
++ Sửa số liệu tuyến trực tiếp bằng biên tập và cập nhật tuyến theo file NTD.
++ Cập nhật giao diện Tính diện tích và Khối lượng để dễ thao tác hơn
+- Sửa lỗi:
++ Lỗi cộng dồn lý trình
++ Lỗi đứt thước lý trình
++ Lỗi Street View không khởi động được
++ Sửa một số lỗi do anh em báo cáo mà mình không nhớ hết được ^_^
 07.12.2026: v.1.018
 - Tính năng mới: 
 + Copy thiết kế ra bản vẽ khác (M.Cắt->Thiết kế->N.Cao)
@@ -70,6 +82,6 @@
 12.11.2026: thêm tính năng San nền, chỉnh sửa lỗi tính năng tạo file NTD từ bản vẽ trắc dọc - trắc ngang
 08.11.2026: phát hành phiên bản đầu tiên của TKTool, tool đã hỗ trợ đầy đủ các tính năng cần thiết và nâng cao để thiết kế tuyến đường hoàn chỉnh. Thử nghiệm, chưa thu phí
 [/info]
-[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.18.exe[/url]
-[sha256]908ec6cfe3f01342b9bae56f0fd23c5139a3ed99271d381b9fa37ecf443e4e54[/sha256]
-[sig]HbioFbgMOfsdMvlnRQV/Wj/mOkuIGnF4bshJtQCkXo9wFsyfjNP/K6aVh3oeQZt+2quHmim8pNZKdqjGO+sj9g==[/sig]
+[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.19.exe[/url]
+[sha256]fbad1d0394e9e38477c7d557afef2f7ea94855a2297dc71fa8de70111b244da8[/sha256]
+[sig]XnLi2lwWj2htXmL7BS9p+1tsZwTy3VfaqYfq0aCsFyuDuRSmu6z/cQB17dhFU4foRDMGmXXDF98IA1GULUCULg==[/sig]
