@@ -9,6 +9,7 @@
 + Mã địa vật và đường cũ vẽ từ file NTD, TDTN. Xuất số liệu tuyến, chuyển đổi file cũng nhận mã địa vật.
 + Sửa số liệu tuyến trực tiếp bằng biên tập và cập nhật tuyến theo file NTD.
 + Cập nhật giao diện Tính diện tích và Khối lượng để dễ thao tác hơn
++ Tách riêng tab Địa chất để khai báo riêng và chỉnh sửa để nhập nhanh hơn, thuận tiện hơn.
 - Sửa lỗi:
 + Lỗi cộng dồn lý trình
 + Lỗi đứt thước lý trình
@@ -85,4 +86,4 @@
 [/info]
 [url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.19.exe[/url]
 [sha256]fbad1d0394e9e38477c7d557afef2f7ea94855a2297dc71fa8de70111b244da8[/sha256]
-[sig]AwT58ullJ1xrv2KPI+Oo7sonMNtpDolzrADom/GfBPcMkud3cq/OFt1L2fUHHvaYnfu0nuh+HIk4p7qvxNbPVw==[/sig]
+[sig]qlVNbbcWLPOCHf36UkrCyTBsO3005jpl/1EC3euIMLoWp1s8giGH4Gg7RUjGjBUUuUlBzThsgaa78/DOrys/GQ==[/sig]
