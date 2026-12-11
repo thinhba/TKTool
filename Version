@@ -5,6 +5,7 @@
 - Tính năng mới: 
 + Thiết kế rãnh xây (tab Th.Nước)
 + Đường đỏ trắc dọc cân bằng đào đắp
++ Cập nhật tính năng tính toán KCAĐ mềm, vẽ và tính Ech từng lớp.
 + Mã địa vật và đường cũ vẽ từ file NTD, TDTN. Xuất số liệu tuyến, chuyển đổi file cũng nhận mã địa vật.
 + Sửa số liệu tuyến trực tiếp bằng biên tập và cập nhật tuyến theo file NTD.
 + Cập nhật giao diện Tính diện tích và Khối lượng để dễ thao tác hơn
@@ -84,4 +85,4 @@
 [/info]
 [url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.19.exe[/url]
 [sha256]fbad1d0394e9e38477c7d557afef2f7ea94855a2297dc71fa8de70111b244da8[/sha256]
-[sig]XnLi2lwWj2htXmL7BS9p+1tsZwTy3VfaqYfq0aCsFyuDuRSmu6z/cQB17dhFU4foRDMGmXXDF98IA1GULUCULg==[/sig]
+[sig]AwT58ullJ1xrv2KPI+Oo7sonMNtpDolzrADom/GfBPcMkud3cq/OFt1L2fUHHvaYnfu0nuh+HIk4p7qvxNbPVw==[/sig]
