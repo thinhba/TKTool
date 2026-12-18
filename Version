@@ -1,6 +1,16 @@
-[ver]1.0.19[/ver]
-[date]11.12.2026[/date]
+[ver]1.0.20[/ver]
+[date]18.12.2026[/date]
 [info]
+18.12.2026: v1.0.20
+- Tính năng mới:
++ Áp taluy theo địa chất
++ Nút "Áp theo" dùng để sao chép nhanh khuôn đường
++ Ghép trắc dọc in theo MSS linh hoạt
++ Cập nhật vài tính năng nhỏ của thoát nước
+- Sửa lỗi:
++ Đánh cấp pick thủ công không hoạt động
++ Sửa một số lỗi cảnh báo công thức diện tích
++ Sửa vài lỗi nhỏ
 11.12.2026: v1.0.19
 - Tính năng mới: 
 + Thiết kế rãnh xây (tab Th.Nước)
@@ -84,6 +94,6 @@
 12.11.2026: thêm tính năng San nền, chỉnh sửa lỗi tính năng tạo file NTD từ bản vẽ trắc dọc - trắc ngang
 08.11.2026: phát hành phiên bản đầu tiên của TKTool, tool đã hỗ trợ đầy đủ các tính năng cần thiết và nâng cao để thiết kế tuyến đường hoàn chỉnh. Thử nghiệm, chưa thu phí
 [/info]
-[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.19.exe[/url]
-[sha256]fbad1d0394e9e38477c7d557afef2f7ea94855a2297dc71fa8de70111b244da8[/sha256]
-[sig]4HOJeefhg8Nzo9ZVdNAfLSf1XXx58ibO4CuOKLEMRIQ5vrcqo/POSvXhMbFrHVizUSxDCjxeT8Ji5eGCm13wnA==[/sig]
+[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.20.exe[/url]
+[sha256]342b55b4fe353815a53f587f3decaf0a3f4b9d4367432a0bb9a36f8130a646ef[/sha256]
+[sig]rnbGdqe+MAtRV4jRsIQNRBWhkmTyzcvrNiR9Sd1mj2oif0GUM9znprmTeOfxFvA2plP1aHOCg7DJMcLMgMSo9w==[/sig]
