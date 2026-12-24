@@ -7,6 +7,7 @@
 + Thiết kế rãnh tự do không cần hố ga, cửa xả
 + Tích hợp AI hỗ trợ tìm lỗi, tạo mặt cắt điển hình, sửa mặt cắt địa hình, tạo mã diện tích, khối lượng, rà soát lỗi thiết kế... Đừng bắt nó làm hết, nó chỉ là trợ lý hỗ trợ kỹ sư làm tốt hơn thôi nhé!
 + Pick kiểm tra CĐTK/CĐTN (3D View > Mặt bằng tuyến > nhóm Tra cao độ)
++ Chuyển bản vẽ Ads/TDT về TkTool để xử lý tiếp (Tuyến -> Tạo tuyến từ bản vẽ Ads/TDT). Tính năng đang thử nghiệm, chỉ chạy chuẩn nếu đối tượng thiết kế chuẩn, còn những thiết kế phức tạp, mượn đối tượng nhiều lúc không nhận ra được.
 - Cập nhật tính năng:
 + Nâng cấp áp taluy theo địa chất có thêm điều kiện bỏ qua khi địa tầng mỏng
 + Mở rộng cho khuôn áp theo hiện trạng
@@ -112,4 +113,4 @@ Sửa lỗi:
 [/info]
 [url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe[/url]
 [sha256]dc367e7721f03a9eecf103b40c916b535b90f58534b065df4ff34eb4172e4cae[/sha256]
-[sig]zaoueZOhj1VnyhKGSaWmKgR505ACqGHxYiMMPyaZF8HWvY8vuCSwB5swEjWfRW9Dy/QIErpY6z+r1zu/ZuzemQ==[/sig]
+[sig]MVjWzezKX6xx9STJhEA4ZOcmonqA9IhAhXITqEKo1vbhxuzPklMlM63sYJblhYymHLcW5zfeG6GRWBrIBun/JA==[/sig]
