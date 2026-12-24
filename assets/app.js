@@ -7,7 +7,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ================= Cửa sổ AutoCAD mô phỏng ================= */
-  const ORDER = ['dlbd', 'tuyen', 'coc', 'tracdoc', 'matcat', 'kluong', 'matbang', 'inan', 'ggmap', 'sannen', 'thoatnuoc', 'nutgiao', 'atgt', 'caidat'];
+  const ORDER = ['dlbd', 'tuyen', 'coc', 'tracdoc', 'matcat', 'kluong', 'matbang', 'inan', 'ggmap', 'sannen', 'thoatnuoc', 'nutgiao', 'atgt', 'ai', 'caidat'];
   const Studio = {
     init() {
       this.win = $('#cadwin'); if (!this.win) return;
@@ -22,7 +22,7 @@
       $('#btnReplay').addEventListener('click', () => { this.t = 0; this.playing = true; this.syncBtns(); });
       $('#btnAuto').addEventListener('click', () => { this.auto = !this.auto; this.syncBtns(); });
       new IntersectionObserver(es => es.forEach(e => this.visible = e.isIntersecting), { threshold: .15 }).observe(this.win);
-      this.select('dlbd', false);
+      this.select('ai', false);
       requestAnimationFrame(ts => this.frame(ts));
     },
     syncBtns() {
@@ -36,13 +36,15 @@
       this.tab = tab; this.sc = sc; this.t = 0; this.subNow = null; this.flashDone = {};
       this.win.style.setProperty('--c', tab.color);
       $$('.vtab', this.tabbar).forEach(b => b.classList.toggle('on', b.dataset.id === id));
-      const vb = $('.vtab.on', this.tabbar); if (vb && window.innerWidth < 760) vb.scrollIntoView({ block: 'nearest', inline: 'center' });
+      const vb = $('.vtab.on', this.tabbar); if (vb && window.innerWidth <= 760) this.tabbar.scrollLeft = vb.offsetLeft - this.tabbar.offsetLeft - (this.tabbar.clientWidth - vb.offsetWidth) / 2;
       // bảng của tab
       this.panel.style.setProperty('--c', tab.color);
-      this.panel.innerHTML = `<div class="p-head"><span class="back">Trở lại</span><b>${esc(tab.label)}</b><span class="route">Tuyến 1</span></div>`
+      this.panel.innerHTML = `<div class="p-head"><span class="back">Trở lại</span><b>${esc(tab.label)}</b><span class="route">Tuyến <em>Tuyen_D1</em></span></div>`
         + (tab.subs.length ? `<div class="p-seg">${tab.subs.map((s, i) => `<span data-i="${i}">${esc(s)}</span>`).join('')}</div>` : '')
         + `<div class="p-body">${tab.groups.map(g => `<div class="grp"><h5><i></i>${esc(g[0])}</h5><div class="row">${g[1].map(b => `<span class="pbtn" data-b="${esc(b)}">${esc(b)}</span>`).join('')}</div></div>`).join('')}</div>`;
       this.setSub(sc.sub);
+      this.chat = sc.chat ? TK.aiChat($('.p-body', this.panel)) : null;
+      markSeen(id);
       // vùng vẽ
       while (this.svg.firstChild) this.svg.removeChild(this.svg.firstChild);
       const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); this.svg.appendChild(g);
@@ -86,11 +88,12 @@
         if (b) { const r = this.rel(b); if (r[2]) return { p: r, el: b }; }
         return { p: this.rel($('.vtab.on', this.tabbar)) };
       }
+      if (w.sel) { const b = $(w.sel, this.panel); if (b) { const r = this.rel(b); if (r[2]) return { p: r }; } return { p: this.rel($('.vtab.on', this.tabbar)) }; }
       return { p: this.svgPt([450, 225]), draw: true };
     },
     render() {
       const t = this.t, sc = this.sc, tt = Math.min(t, sc.dur);
-      try { this.update(tt); } catch (e) { console.error(e); }
+      try { this.update(tt); if (this.chat) this.chat(tt); } catch (e) { console.error(e); }
       // con trỏ
       const W = sc.steps; let pos, draw = true;
       let i = W.findIndex(w => w.t > t);
@@ -143,7 +146,15 @@
     $('#studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  /* ================= Quy trình và 14 phân hệ ================= */
+  /* ================= Đếm tab đã xem ================= */
+  const seen = new Set();
+  function markSeen(id) {
+    seen.add(id);
+    $$('#mods .mod').forEach(m => m.classList.toggle('seen', seen.has(m.dataset.id)));
+    const n = $('#seenN'); if (n) { n.textContent = seen.size; $('#seenBar').innerHTML = TK.tabs.map(t => `<i style="--c:${t.color}"${seen.has(t.id) ? ' class="on"' : ''}></i>`).join(''); }
+  }
+
+  /* ================= Quy trình và 15 phân hệ ================= */
   function buildFlow() {
     const f = $('#flow'); if (!f) return;
     f.innerHTML = TK.flow.map((s, i) => { const t = tabsById[s[0]]; return `<button class="flow-step rv" style="--c:${t.color}" data-id="${t.id}"><span class="n">BƯỚC ${String(i + 1).padStart(2, '0')}</span><span class="tabname">${esc(t.label)}</span><div class="ic">${icon(t.icon)}</div><b>${esc(s[1])}</b><span>${esc(s[2])}</span></button>`; }).join('');
@@ -152,7 +163,7 @@
   }
   function buildMods() {
     const m = $('#mods'); if (!m) return;
-    m.innerHTML = TK.tabs.map(t => `<button class="mod rv" style="--c:${t.color}" data-id="${t.id}"><span class="go">Xem hoạt ảnh</span><div class="mt"><i>${icon(t.icon)}</i><div><small>${esc(t.label)}</small><b>${esc(t.name)}</b></div></div><p>${esc(t.desc)}</p>${t.subs.length ? `<div class="subs">${t.subs.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}</button>`).join('');
+    m.innerHTML = TK.tabs.map(t => `<button class="mod rv" style="--c:${t.color}" data-id="${t.id}"><span class="go">Xem hoạt ảnh</span><div class="mt"><i>${icon(t.icon)}</i><div><small>${esc(t.label)}</small><b>${esc(t.name)}</b></div></div><div class="subs">${t.chips.map(s => `<span>${esc(s)}</span>`).join('')}</div></button>`).join('');
     m.addEventListener('click', e => { const b = e.target.closest('.mod'); if (b) goStudio(b.dataset.id); });
   }
 
@@ -374,17 +385,24 @@
   function renderNews(v) {
     const list = $('#verList'), det = $('#verDetail'); if (!list) return;
     const es = v.entries;
-    list.innerHTML = es.map((e, i) => `<button class="ver-btn${i ? '' : ' on'}" data-i="${i}"><span><b>${e.ver ? 'v' + esc(e.ver) : 'Cập nhật'}</b>${i ? '' : '<span class="new">Mới nhất</span>'}</span><span>${esc(e.date)}</span></button>`).join('');
+    list.innerHTML = es.map((e, i) => `<button class="ver-btn" data-i="${i}"><span><b>${e.ver ? esc(e.ver) : 'Cập nhật'}</b>${i ? '' : '<span class="new">Mới nhất</span>'}</span><span>${esc(e.date)}</span></button>`).join('');
     const show = i => {
       const e = es[i];
       $$('.ver-btn', list).forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-      det.innerHTML = `<h3>${e.ver ? 'TkTool ' + esc(e.ver) : 'Cập nhật'} <small>${esc(e.date)}</small></h3><ul class="ver-items">${e.items.filter(it => it.sub || !/^cập nhật tính năng:?$/i.test(it.text)).map(it => {
+      let hd = null; // dòng chỉ có tên nhóm: chuyển nhãn xuống mục đầu tiên của nhóm
+      det.innerHTML = `<h3>${e.ver ? 'TkTool ' + esc(e.ver) : 'Cập nhật'} <small>${esc(e.date)}</small></h3><ul class="ver-items">${e.items.map(it => {
+        if (!it.sub && /^[^:]{2,24}:$/.test(it.text)) { hd = classify(it.text); return ''; }
+        if (it.sub && hd) { const c = hd; hd = null; return `<li><span class="tag ${c.cls}">${c.tag}</span><span>${esc(cap(it.text))}</span></li>`; }
         if (it.sub) { const m = it.text.match(/^([^:]{2,14}):\s*(.*)$/); return `<li class="sub"><span class="tag">${esc(m ? m[1] : '')}</span><span>${esc(cap(m ? m[2] : it.text))}</span></li>`; }
         const c = classify(it.text); return `<li><span class="tag ${c.cls}">${c.tag}</span><span>${esc(c.body)}</span></li>`;
       }).join('')}</ul>`;
     };
-    list.addEventListener('click', e => { const b = e.target.closest('.ver-btn'); if (b) show(+b.dataset.i); });
-    if (es.length) show(0);
+    det.hidden = true; $$('.ver-btn', list).forEach(b => b.classList.remove('on'));
+    list.onclick = e => {
+      const b = e.target.closest('.ver-btn'); if (!b) return;
+      if (b.classList.contains('on')) { b.classList.remove('on'); det.hidden = true; return; }
+      show(+b.dataset.i); det.hidden = false;
+    };
   }
   function applyVersion(v) {
     if (v.ver) $$('.ver-text').forEach(e => e.textContent = v.ver);
@@ -420,7 +438,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    buildFlow(); buildMods();
+    buildFlow(); buildMods(); TKHero(goStudio); TKNews(goStudio);
     Studio.init(); Lab.init(); initFinder(); loadVersion(); initNav(); initReveal();
     $('#year').textContent = new Date().getFullYear();
   });

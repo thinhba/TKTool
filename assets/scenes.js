@@ -636,7 +636,7 @@
   /* ============ 3D VIEW ============ */
   SC.matbang = {
     dur: 13, sub: 1, stepAt: [0, 5.6, 7.2],
-    steps: [{ t: .5, btn: 'Dựng 3D tuyến', sub: 0 }, { t: 5.6, btn: 'Xuất mô phỏng', sub: 1 }, { t: 7.2, btn: 'Ao hồ, sông suối' }, { t: 8.0, at: [700, 330], click: true }, { t: 9.0, at: [500, 200] }],
+    steps: [{ t: .5, btn: 'Dựng 3D tuyến', sub: 1 }, { t: 5.6, btn: 'Xuất mô phỏng', sub: 0 }, { t: 7.2, btn: 'Ao hồ, sông suối' }, { t: 8.0, at: [700, 330], click: true }, { t: 9.0, at: [500, 200] }],
     cmd: [[0, 'TKTOOL: 3D View - Tuyến 1'], [.6, 'Dựng mặt đường, lề, taluy 3D từ mặt cắt thiết kế'], [4.8, 'Đã dựng 3D tuyến: 60 mặt cắt'],
       [5.7, 'Mô phỏng 3D: địa hình, ảnh vệ tinh, cây, nhà, xe chạy'], [7.3, 'Thêm mặt nước: chọn ranh ao hồ'], [8.6, 'Đã xuất Tuyen1_MoPhong3D.html']],
     build(g) {
@@ -1115,7 +1115,7 @@
         if (t >= 5.8) txt = s2.slice(0, Math.round(s2.length * L(t, 6.2, 7.4)));
         q.textContent = txt; op(ph, txt ? 0 : 1);
         const showTree = !txt;
-        rowsAll.forEach((e, i) => { e.setAttribute('transform', 'translate(0,' + (96 + i * 23) + ')'); op(e, showTree ? 1 : 0); });
+        rowsAll.forEach((e, i) => { e.setAttribute('transform', 'translate(0,' + (94 + i * 21.8) + ')'); op(e, showTree ? 1 : 0); });
         r1.forEach((r, i) => { op(r.e, t > 2.4 && t < 5.8 ? clamp((t - 2.5 - i * .15) * 5, 0, 1) : 0); r.bg.setAttribute('fill', i === 0 && t > 3.8 && t < 5.8 ? '#E8F1FC' : '#fff'); });
         r2.forEach((r, i) => op(r.e, t > 7.4 ? clamp((t - 7.5 - i * .15) * 5, 0, 1) : 0));
         op(pk, L(t, 8.9, 9.2));
@@ -1125,5 +1125,5 @@
   };
 
   TK.scenes = SC;
-  TK.svgUtil = { S, T, clamp, P, L, lerp };
+  TK.svgUtil = { S, T, clamp, P, L, lerp, H, contourD };
 })();

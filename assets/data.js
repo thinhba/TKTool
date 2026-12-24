@@ -1,19 +1,19 @@
-/* Dữ liệu trang TkTool: 14 tab đúng như thanh tab của bảng công cụ (MainPaletteControl.xaml) */
+/* Dữ liệu trang TkTool: 15 tab đúng như thanh tab của bảng công cụ (MainPaletteControl.xaml) */
 window.TK = window.TK || {};
 
 TK.tabs = [
   {
     id: 'caidat', label: 'Cài đặt', color: '#5F6B7A', name: 'Cài đặt',
     icon: 'M1.5,3.5 L14.5,3.5 M1.5,8 L14.5,8 M1.5,12.5 L14.5,12.5 M5,1.5 L5,5.5 M11,6 L11,10 M7,10.5 L7,14.5',
-    desc: 'Menu dạng cây tìm được mọi nút trong 14 tab, gõ không dấu. Phím tắt mở nhanh từng tab, kiểm tra và cập nhật phiên bản.',
-    subs: ['Thông tin', 'Menu', 'Phím tắt'], sub: 1,
+    desc: 'Menu dạng cây tìm được mọi nút trong 15 tab, gõ không dấu. Phím tắt mở nhanh từng tab, kiểm tra và cập nhật phiên bản.',
+    subs: ['Thông tin', 'Menu', 'Phím tắt', 'Cài đặt'], sub: 1,
     groups: [['Menu chức năng', ['Tìm chức năng', 'Mở rộng tất cả']], ['Phím tắt mở tab', ['Bật phím tắt', 'Tự đặt tên']], ['Phiên bản', ['Kiểm tra cập nhật']]],
     steps: ['Gõ vài chữ đầu, không cần dấu', 'Menu lọc ra nút đúng tên', 'Bấm: bảng tự mở đúng tab, nháy sáng nút'],
     chips: ['Tìm không dấu', 'Phím tắt mở tab', 'Tự cập nhật'],
     tip: 'Người mới chưa thuộc vị trí nút: vào Cài đặt > Menu, gõ "sieu cao" hay "khoi luong" là tới.'
   },
   {
-    id: 'ggmap', label: 'GGMap', color: '#0288D1', name: 'Google Maps / Google Earth',
+    id: 'ggmap', label: 'GGMap', color: '#0288D1', name: 'Google Maps, Earth',
     icon: 'M1.5,8 A6.5,6.5 0 0 1 14.5,8 A6.5,6.5 0 0 1 1.5,8 Z M1.5,8 L14.5,8 M8,1.5 C5,4.5 5,11.5 8,14.5 M8,1.5 C11,4.5 11,11.5 8,14.5',
     desc: 'Hệ tọa độ VN-2000 theo tỉnh, tải ảnh vệ tinh đúng vị trí vào bản vẽ, xuất nhập KML / KMZ, xem Google Street View ngay tại điểm chọn trên bình đồ.',
     subs: ['Tải ảnh', 'Xuất KML', 'Nhập KML', 'Street View'], sub: 0,
@@ -26,7 +26,7 @@ TK.tabs = [
     id: 'dlbd', label: 'DLBĐ', color: '#3949AB', name: 'Dữ liệu bình đồ',
     icon: 'M1,14 L5.5,6 L8.5,10 L11,6.5 L15,14 Z M11,1.5 L11,3.5 M10,2.5 L12,2.5',
     desc: 'Nhận điểm cao độ (text, block, point, file NTD), dựng lưới tam giác, vẽ đường đồng mức, đường bao địa hình. Bộ công cụ biên tập: rải cao độ, 3D Pline, lòng sông, mặt cắt nhanh.',
-    subs: ['Mô hình', 'Đồng mức', 'Công cụ'], sub: 0,
+    subs: ['Mô hình', 'Đồng mức', 'Công cụ', 'Địa chất'], sub: 0,
     groups: [['Mô hình bình đồ', ['Chọn dữ liệu cao độ', 'Thêm địa vật']], ['Lưới tam giác', ['Tạo lưới tam giác', 'Đường bao']], ['Đường đồng mức', ['Vẽ đồng mức']]],
     steps: ['Chọn điểm cao độ trên bản vẽ', 'Dựng lưới tam giác', 'Vẽ đường đồng mức và đường bao'],
     chips: ['Lưới tam giác', 'Đồng mức', 'Biên tập NTD', 'Rải cao độ', 'Lòng sông'],
@@ -37,9 +37,9 @@ TK.tabs = [
     icon: 'M2,14 C6,14 5,3 9,3 C12,3 11.5,8.5 14.5,8.5 M1,13 L3,15 M1,15 L3,13 M13.5,7.5 L15.5,9.5 M13.5,9.5 L15.5,7.5',
     desc: 'Tạo tuyến từ Pline, từ file TDTN, bố trí đường cong tròn và cong chuyển tiếp Clothoid. Kéo đỉnh để sửa tim tuyến, bảng thông số và cọc tự cập nhật. Thiết kế siêu cao ngay tại đường cong.',
     subs: [], sub: -1,
-    groups: [['Danh sách tuyến', ['Tạo tuyến mới', 'Chọn tim tuyến từ CAD']], ['Sửa tim tuyến', ['Sửa tim tuyến', 'Bảng thông số']], ['Công cụ tuyến', ['Thiết kế siêu cao', 'Xuất .ntd / .tdtn']]],
+    groups: [['Danh sách tuyến', ['Tạo tuyến mới', 'Chọn tim tuyến từ CAD']], ['Sửa tim tuyến', ['Sửa tim tuyến', 'Bảng thông số']], ['Công cụ tuyến', ['Thiết kế siêu cao', 'Tạo tuyến từ ADS, TDT', 'Xuất .ntd / .tdtn']]],
     steps: ['Pick các đỉnh tuyến', 'Bố trí cong tròn, cong chuyển tiếp', 'Kéo đỉnh: cong, bảng, cọc cập nhật theo'],
-    chips: ['Clothoid', 'Siêu cao', 'Mở rộng', 'TDTN', 'Lý trình gốc'],
+    chips: ['Clothoid', 'Siêu cao', 'Từ bản vẽ ADS, TDT', 'TDTN'],
     tip: 'Tuyến có nhiều đoạn? Mỗi tuyến một tên, chọn tuyến hiện hành ở đầu bảng là các tab sau làm việc theo tuyến đó.'
   },
   {
@@ -57,9 +57,9 @@ TK.tabs = [
     icon: 'M1.5,1.5 L1.5,14.5 L14.5,14.5 M3.5,11 L7,7 L10,9 L14,4',
     desc: 'Vẽ trắc dọc tự nhiên kèm bảng dưới theo mẫu, kẻ đường đỏ, bố trí cong đứng, điền thiết kế, khai báo địa chất. Sửa cao độ bằng grip, cập nhật thẳng sang mặt cắt.',
     subs: ['Thể hiện', 'Thiết kế'], sub: 1,
-    groups: [['Vẽ trắc dọc', ['Vẽ trắc dọc', 'Đầu bảng']], ['Đường đỏ thiết kế', ['Kẻ đường đỏ', 'Cong đứng']], ['Điền thiết kế và cong đứng', ['Điền thiết kế', 'Địa chất tuyến']]],
+    groups: [['Vẽ trắc dọc', ['Vẽ trắc dọc', 'Đầu bảng']], ['Đường đỏ thiết kế', ['Kẻ đường đỏ', 'Cân bằng đào đắp', 'Cong đứng']], ['Điền thiết kế và cong đứng', ['Điền thiết kế', 'Địa chất tuyến']]],
     steps: ['Vẽ trắc dọc tự nhiên và bảng dưới', 'Kẻ đường đỏ, bố trí cong đứng', 'Điền cao độ thiết kế, độ dốc, địa chất'],
-    chips: ['Đường đỏ', 'Cong đứng', 'Phương án', 'Địa chất', 'Sửa cao độ BIM'],
+    chips: ['Đường đỏ cân bằng', 'Cong đứng', 'Phương án', 'Địa chất'],
     tip: 'Kéo đỉnh đường đỏ là cao độ thiết kế ở mọi mặt cắt đổi theo, không phải điền lại.'
   },
   {
@@ -86,10 +86,10 @@ TK.tabs = [
     id: 'matbang', label: '3D View', color: '#5D4037', name: '3D View',
     icon: 'M8,1.5 L14.5,5 L8,8.5 L1.5,5 Z M1.5,5 L1.5,11 L8,14.5 L14.5,11 L14.5,5 M8,8.5 L8,14.5',
     desc: 'Dựng 3D tuyến lên bình đồ từ mặt cắt thiết kế. Mô phỏng 3D ra trang HTML: địa hình, ảnh vệ tinh, mặt nước, nhà, cây, xe chạy theo tuyến, mở bằng trình duyệt.',
-    subs: ['Thiết kế mặt cắt', 'Mô phỏng 3D'], sub: 1,
-    groups: [['Thiết kế mặt cắt', ['Dựng 3D tuyến']], ['Mô phỏng 3D', ['Xuất mô phỏng', 'Thư viện model']], ['Mặt nước', ['Ao hồ, sông suối']]],
+    subs: ['Mô phỏng 3D', 'Mặt bằng tuyến'], sub: 0,
+    groups: [['Mặt bằng tuyến', ['Dựng 3D tuyến', 'Tra cao độ']], ['Mô phỏng 3D', ['Xuất mô phỏng', 'Thư viện model']], ['Mặt nước', ['Ao hồ, sông suối']]],
     steps: ['Dựng mặt đường, taluy thành 3D', 'Phủ địa hình, ảnh vệ tinh, cây, nhà', 'Xe chạy theo tuyến, xem trên trình duyệt'],
-    chips: ['3D tuyến', 'HTML three.js', 'Mặt nước', 'Xe chạy'],
+    chips: ['3D tuyến', 'Tra cao độ', 'Mặt nước', 'Xe chạy'],
     tip: 'Tệp mô phỏng là trang HTML, gửi cho chủ đầu tư mở bằng trình duyệt, không cần AutoCAD.'
   },
   {
@@ -106,7 +106,7 @@ TK.tabs = [
     id: 'sannen', label: 'S.Nền', color: '#558B2F', name: 'San nền',
     icon: 'M1,11.5 L8,8 L15,11.5 L8,15 Z M1,7.5 L8,4 L15,7.5 M8,1 L8,4',
     desc: 'Chia lô, lưới ô vuông, mặt thiết kế phẳng, dốc, theo pline, cân bằng đào đắp. Ba cách tính khối lượng, đồng mức thiết kế, mũi tên dốc, taluy san nền, mô hình 3D.',
-    subs: ['Thiết kế', 'Trình bày', 'Tổng hợp'], sub: 0,
+    subs: ['Thiết kế', 'Trình bày'], sub: 0,
     groups: [['Lô san nền', ['Tạo lô', 'Thêm vùng bỏ qua']], ['Mặt thiết kế', ['Mặt phẳng dốc', 'Cân bằng đào đắp']], ['Tính và vẽ', ['Tính và vẽ san nền', 'Vẽ đồng mức thiết kế']]],
     steps: ['Tạo lô, chọn ranh giới', 'Đặt mặt thiết kế, kích thước ô', 'Tính đào đắp, vẽ đồng mức thiết kế'],
     chips: ['Lưới ô vuông', 'Cân bằng đào đắp', '3 cách tính', 'Taluy san nền', 'Lưới trục'],
@@ -116,10 +116,10 @@ TK.tabs = [
     id: 'thoatnuoc', label: 'Th.Nước', color: '#0277BD', name: 'Thoát nước mưa',
     icon: 'M8,1.5 C8,1.5 3,7.5 3,10.5 A5,5 0 0 0 13,10.5 C13,7.5 8,1.5 8,1.5 Z M5.5,10.5 A2.5,2.5 0 0 0 8,13',
     desc: 'Thiết kế theo TCVN 7957:2023 trong 9 bước có hình minh họa: vẽ mạng cống, cao độ hố, lưu vực, hệ số C, tính thủy lực tự chọn D và i, hố ga, trắc dọc cống, khối lượng đào đắp.',
-    subs: ['Thiết kế', 'Mô hình 3D'], sub: 0,
+    subs: ['Cống đô thị', 'Rãnh xây'], sub: 0,
     groups: [['3. Vẽ mạng cống', ['Vẽ tuyến chính', 'Thêm nhánh']], ['5. Lưu vực, hệ số C', ['Chia lưu vực']], ['6. Tính thủy lực', ['Tính thủy lực', 'Xuất Excel']]],
     steps: ['Vẽ mạng cống, hố ga', 'Chia lưu vực, gán hệ số C', 'Tính thủy lực: tự chọn D, độ dốc'],
-    chips: ['TCVN 7957:2023', '9 bước', 'Thủy lực', 'Hố ga', 'Trắc dọc cống'],
+    chips: ['TCVN 7957:2023', 'Thủy lực', 'Hố ga', 'Cống tự do', 'Rãnh xây'],
     tip: 'Đoạn cống tô đỏ là chưa đạt: đọc ghi chú cạnh đoạn đó, sửa rồi tính lại.'
   },
   {
@@ -136,11 +136,21 @@ TK.tabs = [
     id: 'inan', label: 'In Ấn', color: '#475569', name: 'In ấn',
     icon: 'M4,6 L4,1.5 L12,1.5 L12,6 M2,6 L14,6 L14,12 L12,12 M4,12 L2,12 L2,6 M4,9.5 L12,9.5 L12,14.5 L4,14.5 Z M11.5,8 L12.5,8',
     desc: 'Ghép khung bình đồ xoay theo tuyến, trắc dọc, bình đồ kèm trắc dọc, mặt cắt vào khung tên trên Layout. Dùng khung tên của đơn vị, xuất danh mục PDF tự động.',
-    subs: ['Khung tên', 'Bình đồ', 'Trắc dọc', 'BĐ + TD', 'Mặt cắt'], sub: 1,
+    subs: ['Khung tên', 'Bình đồ', 'Trắc dọc', 'BĐ + TD', 'Mặt cắt', 'Khác', 'Th.Nước', 'Danh sách'], sub: 1,
     groups: [['Mẫu khung tên', ['Thêm mẫu', 'Tờ thử']], ['Ghép khung bình đồ', ['Ghép khung']], ['Danh sách tờ', ['Xuất PDF']]],
     steps: ['Chọn mẫu khung tên của đơn vị', 'Khung tự rải dọc tuyến, xoay theo hướng', 'Tạo Layout, xuất danh mục PDF'],
     chips: ['Khung tên đơn vị', 'Xoay theo tuyến', 'Layout', 'Danh mục PDF'],
     tip: 'Thêm khung tên của công ty một lần, các tờ sau tự điền số tờ và tên bản vẽ.'
+  },
+  {
+    id: 'ai', label: 'AI', color: '#7C3AED', name: 'Trợ lý AI',
+    icon: 'M2,2.5 L14,2.5 L14,11 L8,11 L4.5,14 L4.5,11 L2,11 Z M5.5,6.8 L6.5,6.8 M9.5,6.8 L10.5,6.8',
+    desc: 'Hỏi bản vẽ bằng tiếng Việt: tìm lỗi, giải thích, tạo mã diện tích, đề xuất thiết kế. AI chỉ là trợ lý, bạn duyệt rồi mới ghi vào bản vẽ.',
+    subs: ['Soạn', 'Hoạt động', 'Kết nối'], sub: 0,
+    groups: [],
+    steps: ['Hỏi ngay trên bảng công cụ', 'Nhờ AI đề xuất thiết kế', 'Xem hình, duyệt rồi mới áp dụng'],
+    chips: ['Hỏi đáp', 'Tìm lỗi', 'Mã diện tích', 'Mặt cắt điển hình', 'Duyệt đề xuất'],
+    tip: 'Chọn đối tượng trên bản vẽ rồi hỏi "Đối tượng này là gì?".'
   }
 ];
 
@@ -154,10 +164,22 @@ TK.flow = [
   ['kluong', 'Khối lượng', 'Mã diện tích, bảng Excel'],
   ['inan', 'In ấn', 'Ghép khung, xuất PDF']
 ];
-TK.flowMore = ['ggmap', 'matbang', 'atgt', 'sannen', 'thoatnuoc', 'nutgiao', 'caidat'];
+TK.flowMore = ['ggmap', 'matbang', 'atgt', 'sannen', 'thoatnuoc', 'nutgiao', 'ai', 'caidat'];
 
 /* Chỉ mục chức năng cho ô tìm kiếm (giống Menu dạng cây trong tab Cài đặt) */
 TK.features = [
+  ['ai', 'Soạn', 'Trò chuyện với AI', 'Hỏi bản vẽ bằng tiếng Việt, ngay trên bảng công cụ.'],
+  ['ai', 'Soạn', 'Tìm lỗi thiết kế bằng AI', 'Kiểm tra cọc, thiết kế trắc ngang cả tuyến.'],
+  ['ai', 'Soạn', 'Tạo mã diện tích, khối lượng bằng AI', 'Mô tả bằng lời, xem công thức rồi cho phép.'],
+  ['ai', 'Hoạt động', 'Duyệt đề xuất của AI', 'Xem hình cũ, mới từng cọc rồi áp dụng.'],
+  ['ai', 'Kết nối', 'Kết nối Claude, Gemini', 'Cài từng bước, bước xong tự đánh dấu.'],
+  ['tuyen', 'Công cụ tuyến', 'Tạo tuyến từ bản vẽ ADS, TDT', 'Chuyển bản vẽ thiết kế của phần mềm khác về TkTool để sửa tiếp. Thử nghiệm.'],
+  ['matbang', 'Mặt bằng tuyến', 'Tra cao độ', 'Bấm điểm trên bình đồ: cao độ thiết kế, tự nhiên, chênh cao.'],
+  ['tracdoc', 'Thiết kế', 'Đường đỏ cân bằng đào đắp', 'Tự tìm đỉnh đổi dốc theo giới hạn đã đặt.'],
+  ['matcat', 'Thiết kế', 'Taluy theo địa chất', 'Mỗi lớp đất một độ dốc mái.'],
+  ['dlbd', 'Địa chất', 'Hố khoan địa chất', 'Nhập hố khoan, địa tầng dùng chung cho mọi tuyến.'],
+  ['thoatnuoc', 'Cống đô thị', 'Cống không tiêu chuẩn', 'Cống tự do, nhiều độ dốc trên một tuyến.'],
+  ['thoatnuoc', 'Rãnh xây', 'Thiết kế rãnh xây', 'Rãnh tự do, không bắt buộc hố ga, cửa xả.'],
   ['dlbd', 'Mô hình', 'Chọn dữ liệu cao độ', 'Nhận text, block, point cao độ hoặc file NTD, TXT làm mô hình bình đồ.'],
   ['dlbd', 'Mô hình', 'Tạo lưới tam giác', 'Dựng lưới tam giác (TIN) từ điểm cao độ, có đường bao địa hình.'],
   ['dlbd', 'Mô hình', 'Đường bao địa hình', 'Tạo đường bao giới hạn mô hình địa hình.'],
@@ -217,7 +239,7 @@ TK.features = [
   ['kluong', 'Diện tích', 'Thể hiện diện tích', 'Hatch xem trước, ghi diện tích lên mặt cắt.'],
   ['kluong', 'Khối lượng', 'Tính khối lượng', 'Khối lượng theo trung bình mặt cắt.'],
   ['kluong', 'Bảng KL', 'Xuất bảng khối lượng', 'Bảng AutoCAD và Excel, chọn phạm vi cọc.'],
-  ['matbang', 'Thiết kế mặt cắt', 'Dựng 3D tuyến', 'Dựng mặt đường, taluy 3D lên bình đồ.'],
+  ['matbang', 'Mặt bằng tuyến', 'Dựng 3D tuyến', 'Dựng mặt đường, taluy 3D lên bình đồ.'],
   ['matbang', 'Mô phỏng 3D', 'Mô phỏng 3D', 'Xuất trang HTML: địa hình, ảnh vệ tinh, xe chạy.'],
   ['matbang', 'Mô phỏng 3D', 'Mặt nước, ao hồ, sông suối', 'Thêm mặt nước vào mô phỏng.'],
   ['atgt', 'Vạch sơn', 'Vẽ vạch sơn', 'Theo tuyến, theo Pline hoặc vẽ tự do.'],
@@ -232,14 +254,14 @@ TK.features = [
   ['sannen', 'Trình bày', 'Vẽ đồng mức thiết kế', 'Đồng mức, chữ cao độ, mũi tên dốc.'],
   ['sannen', 'Trình bày', 'Vẽ mặt cắt taluy san nền', 'Mặt cắt taluy quanh lô.'],
   ['sannen', 'Trình bày', 'Tạo lưới trục', 'Lưới trục san nền theo ô lưới.'],
-  ['sannen', 'Tổng hợp', 'Xuất bảng khối lượng san nền', 'Tổng hợp tất cả các lô.'],
-  ['thoatnuoc', 'Thiết kế', 'Vẽ mạng cống', 'Tuyến chính, tuyến nhánh, hố ga.'],
-  ['thoatnuoc', 'Thiết kế', 'Lưu vực, hệ số C', 'Chia lưu vực cho từng hố, hệ số dòng chảy.'],
-  ['thoatnuoc', 'Thiết kế', 'Tính thủy lực cống', 'Tự chọn D, i theo TCVN 7957:2023.'],
-  ['thoatnuoc', 'Thiết kế', 'Kích thước hố ga', 'Tối thiểu theo Mục 6.3.2, gom loại.'],
-  ['thoatnuoc', 'Thiết kế', 'Trắc dọc cống', 'Vẽ trắc dọc cống, thể hiện lên mặt cắt ngang.'],
-  ['thoatnuoc', 'Thiết kế', 'Khối lượng đào đắp cống', 'Đào hào, hố ga theo TCVN 4447:2012.'],
-  ['thoatnuoc', 'Mô hình 3D', 'Mô hình 3D thoát nước', 'Dựng cống, hố ga 3D.'],
+  ['sannen', 'Trình bày', 'Xuất bảng khối lượng san nền', 'Tổng hợp tất cả các lô.'],
+  ['thoatnuoc', 'Cống đô thị', 'Vẽ mạng cống', 'Tuyến chính, tuyến nhánh, hố ga.'],
+  ['thoatnuoc', 'Cống đô thị', 'Lưu vực, hệ số C', 'Chia lưu vực cho từng hố, hệ số dòng chảy.'],
+  ['thoatnuoc', 'Cống đô thị', 'Tính thủy lực cống', 'Tự chọn D, i theo TCVN 7957:2023.'],
+  ['thoatnuoc', 'Cống đô thị', 'Kích thước hố ga', 'Tối thiểu theo Mục 6.3.2, gom loại.'],
+  ['thoatnuoc', 'Cống đô thị', 'Trắc dọc cống', 'Vẽ trắc dọc cống, thể hiện lên mặt cắt ngang.'],
+  ['thoatnuoc', 'Cống đô thị', 'Khối lượng đào đắp cống', 'Đào hào, hố ga theo TCVN 4447:2012.'],
+  ['thoatnuoc', 'Cống đô thị', 'Mô hình 3D thoát nước', 'Dựng cống, hố ga 3D.'],
   ['nutgiao', '', 'Vuốt nối hẻm, đường hiện hữu', 'Nối hẻm vào tuyến thiết kế.'],
   ['nutgiao', '', 'Khai báo khuôn vuốt nối', 'Khuôn riêng cho phần vuốt nối.'],
   ['nutgiao', '', 'Bảng khối lượng nút giao', 'Bảng riêng cho các nút.'],
@@ -248,16 +270,78 @@ TK.features = [
   ['inan', 'Trắc dọc', 'Ghép khung trắc dọc', 'Chia trắc dọc vào các tờ.'],
   ['inan', 'BĐ + TD', 'Ghép bình đồ và trắc dọc', 'Bình đồ trên, trắc dọc dưới cùng một tờ.'],
   ['inan', 'Mặt cắt', 'Ghép khung mặt cắt', 'Xếp mặt cắt vào tờ.'],
-  ['inan', 'Danh sách tờ', 'Xuất danh mục PDF', 'Xuất toàn bộ tờ ra PDF tự động.'],
+  ['inan', 'Danh sách', 'Xuất danh mục PDF', 'Xuất toàn bộ tờ ra PDF tự động.'],
   ['caidat', 'Menu', 'Menu dạng cây', 'Tìm mọi nút trong bảng, gõ không dấu.'],
   ['caidat', 'Phím tắt', 'Phím tắt mở tab', 'Tự đặt lệnh tắt mở từng tab.'],
   ['caidat', 'Thông tin', 'Kiểm tra cập nhật', 'Xem phiên bản mới, tải bộ cài.']
 ];
 
+/* Clip trên kênh youtube.com/@thinhba. chap: [giây bắt đầu, tên phần] */
+TK.clips = [
+  { id: 'Re6J1ytXhXo', len: 2164, short: 'Thiết kế đường từ A đến Z', title: 'Hướng dẫn thiết kế tuyến đường bằng TkTool', chap: [[0, 'Nhận việc'], [119, 'Dựng địa hình từ điểm đo'], [253, 'Nhìn thực địa mà không rời bàn'], [330, 'Vạch tim tuyến'], [437, 'Cắm cọc và lấy cao độ'], [539, 'Trắc dọc và đường đỏ'], [684, 'Trắc ngang tự nhiên'], [783, 'Thiết kế trắc ngang'], [945, 'Kiểm toán áo đường'], [1004, 'Diện tích và khối lượng'], [1148, 'Thoát nước mưa'], [1432, 'Chủ đầu tư đổi ý'], [1589, 'Vạch sơn, biển báo, nút giao, san nền'], [1758, 'In cả tập hồ sơ'], [1920, 'Con đường hiện ra'], [2111, 'Kết']] },
+  { id: '2v8mXdbWpw4', len: 421, short: 'AI hỗ trợ thiết kế', title: 'Tích hợp AI hỗ trợ thiết kế trong phần mềm TkTool', chap: [[0, 'Hỏi bản vẽ bằng tiếng Việt'], [30, 'Chọn cách nối'], [62, 'Cài cách Chạy ngầm'], [121, 'Cài với Claude'], [183, 'Cài với Antigravity'], [207, 'Hỏi thế nào cho trúng'], [286, 'Nhờ AI làm, bạn duyệt'], [381, 'Kiểm soát và khi trục trặc']] },
+  { id: 'gr17fc6COBg', len: 548, short: 'Đường miền núi', title: 'Hướng dẫn chi tiết thiết kế đường miền núi bằng TkTool', chap: [[0, 'Một bên núi, một bên vực'], [29, 'Tuyến và siêu cao'], [84, 'Dưới đất là gì'], [136, 'Mặt cắt điển hình'], [171, 'Cân bằng đào đắp'], [232, 'Áp lên mặt cắt'], [264, 'Phía núi: giật cấp, rãnh'], [317, 'Phía vực: tường chắn'], [460, 'Khối lượng, đối chiếu'], [508, 'Năm câu hỏi']] },
+  { id: '4XejtWDWEaI', len: 522, short: 'Thoát nước, thủy lực', title: 'Hướng dẫn chi tiết thoát nước mưa và tính toán thủy lực bằng phần mềm TkTool', chap: [[0, 'Số liệu mưa và cài đặt tuyến'], [75, 'Vẽ mạng cống'], [114, 'Chỉnh sửa tuyến cống'], [182, 'Cống hiện trạng và cây tuyến'], [235, 'Lưu vực và thủy lực'], [295, 'Trắc dọc và giao cắt'], [327, 'Hào đào và khối lượng'], [361, 'Mô hình 3D kiểm tra'], [389, 'Rãnh xây: tuyến và hố ga'], [472, 'Rãnh xây: trắc dọc, mặt cắt, 3D'], [509, 'Kết']] }
+];
+
 /* Dự phòng khi không đọc được file Version trên GitHub */
-TK.versionFallback = `[ver]1.0.17[/ver]
-[date]03.12.2026[/date]
+TK.versionFallback = `[ver]1.0.21[/ver]
+[date]24.12.2026[/date]
 [info]
+24.12.2026: v1.0.21
+- Tính năng mới:
++ Thiết kế cống tự do không áp tiêu chuẩn, nhiều độ dốc trên cùng 1 tuyến
++ Thiết kế rãnh tự do không cần hố ga, cửa xả
++ Tích hợp AI hỗ trợ tìm lỗi, tạo mặt cắt điển hình, sửa mặt cắt địa hình, tạo mã diện tích, khối lượng, rà soát lỗi thiết kế... Đừng bắt nó làm hết, nó chỉ là trợ lý hỗ trợ kỹ sư làm tốt hơn thôi nhé!
++ Pick kiểm tra CĐTK/CĐTN (3D View > Mặt bằng tuyến > nhóm Tra cao độ)
++ Chuyển bản vẽ Ads/TDT về TkTool để xử lý tiếp (Tuyến -> Tạo tuyến từ bản vẽ Ads/TDT). Tính năng đang thử nghiệm, chỉ chạy chuẩn nếu đối tượng thiết kế chuẩn, còn những thiết kế phức tạp, mượn đối tượng nhiều lúc không nhận ra được.
+- Cải tiến:
++ Nâng cấp áp taluy theo địa chất có thêm điều kiện bỏ qua khi địa tầng mỏng
++ Mở rộng cho khuôn áp theo hiện trạng
++ Cho phép chọn nhiều trụ để áp biển báo
+- Sửa lỗi:
++ Bấm U rồi REDO không làm lại được khi đang mở TkTool
++ Quét chọn bị vướng chuột khi thêm, loại bỏ dữ liệu bình đồ
++ Cập nhật khuôn đường phải gõ REGEN mới thấy hình mới
++ An toàn dữ liệu hơn khi đổi tuyến, đổi bản vẽ, đổi tên cọc và xóa thiết kế
++ Các lỗi lặt vặt nhỏ nhặt do mọi người góp ý.
+18.12.2026: v1.0.20
+- Tính năng mới:
++ Áp taluy theo địa chất
++ Nút "Áp theo" dùng để sao chép nhanh khuôn đường
++ Ghép trắc dọc in theo MSS linh hoạt
++ Cập nhật vài tính năng nhỏ của thoát nước
+- Sửa lỗi:
++ Đánh cấp pick thủ công không hoạt động
++ Sửa một số lỗi cảnh báo công thức diện tích
++ Sửa vài lỗi nhỏ
+11.12.2026: v1.0.19
+- Tính năng mới: 
++ Thiết kế rãnh xây (tab Th.Nước)
++ Đường đỏ trắc dọc cân bằng đào đắp
++ Cập nhật tính năng tính toán KCAĐ mềm, vẽ và tính Ech từng lớp.
++ Mã địa vật và đường cũ vẽ từ file NTD, TDTN. Xuất số liệu tuyến, chuyển đổi file cũng nhận mã địa vật.
++ Sửa số liệu tuyến trực tiếp bằng biên tập và cập nhật tuyến theo file NTD.
++ Cập nhật giao diện Tính diện tích và Khối lượng để dễ thao tác hơn
++ Tách riêng tab Địa chất để khai báo riêng và chỉnh sửa để nhập nhanh hơn, thuận tiện hơn.
+- Sửa lỗi:
++ Lỗi cộng dồn lý trình
++ Lỗi đứt thước lý trình
++ Lỗi Street View không khởi động được
++ Sửa một số lỗi do anh em báo cáo mà mình không nhớ hết được ^_^
+07.12.2026: v1.0.18
+- Tính năng mới: 
++ Copy thiết kế ra bản vẽ khác (M.Cắt->Thiết kế->N.Cao)
++ Google street view trực tiếp từ bản vẽ (tab GGMap)
++ Đảo chiều tuyến file NTD (DLBD->Công cụ) bổ sung thao tác hàng loạt trong bảng
++ Làm lại toàn bộ tính năng Thoát nước theo hướng dễ thao tác hơn
++ Bổ sung mã đối tượng mới để tính toàn bộ TKTN (thay vì phải chọn từng đối tượng)
++ Bổ sung Đứt thước lý trình theo cọc Km (Trắc dọc)
++ Bổ sung Vẽ mặt bằng taluy (3DView->Mặt bằng tuyến)
+- Sửa lỗi:
++ Lỗi mã đối tượng đường địa chất, lỗi tính diện tích
++ Lỗi không cho nhập độ dốc = 0 của San nền
++ Lỗi không mở rộng trắc ngang khi chưa có số liệu
 03.12.2026: v1.0.17
 - Thêm nút tạo Đường bao địa hình (tab DLBĐ)
 - Cập nhật tính năng bố trí Đường cong đứng linh hoạt hơn
@@ -276,14 +360,42 @@ TK.versionFallback = `[ver]1.0.17[/ver]
 + 3D View: bổ sung thêm model, tạo mặt nước, ao hồ, sông suối...
 28.11.2026: v1.0.15
 - Tính năng mới: Ghép khung in, xuất danh mục PDF tự động và Mô phỏng tuyến 3D
-- Cập nhật: Tạo mái taluy vét hữu cơ, vét bùn. Mở rộng khuôn. Bổ sung nhận diện các phiên bản Civil 3D. Bổ sung mã địa vật vào file NTD. Bổ sung thêm tùy chọn nội suy điểm mia.
+- Cập nhật: Tạo mái taluy vét hữu cơ, vét bùn. Mở rộng khuôn. Bổ sung nhận diện các phiên bản Civil 3D. Bổ sung mã địa vật vào file NTD. Bổ sung thêm tùy chọn nội suy điểm mia. 
 - Sửa lỗi: Lỗi thể hiện diện tích.
+24.11.2026: v1.0.14
+- Bổ sung thu phong giao diện dành cho các loại màn hình khác nhau
+24.11.2026: v1.0.13
+- Sửa lỗi khởi động bằng icon
 24.11.2026: v1.0.12
 - Tính năng mới: Thay đổi MSS và Bề rộng trắc ngang. Sắp xếp thông minh, tự xuống hàng, dời cột khi trắc ngang đè nhau. Bề rộng trắc ngang theo đường giới hạn. Mở rộng khuôn đường. Cài đặt khuôn đường theo đối tượng.
-- Giao diện: Chạy tool bằng icon.
+- Giao diện: Chạy tool bằng icon. Giao diện Noel.
+- Sửa lỗi một số tính năng.
+23.11.2026: v1.0.11
+- Sửa lỗi: Lỗi tính diện tích VHC khi điểm mia thẳng đứng. Lỗi cập nhật taluy khi dịch đường đỏ.
 22.11.2026: v1.0.10
-- Tính năng mới: Thiết kế Vuốt nối hiện trạng.
-- San nền: Vẽ lưới trục san nền. Vẽ mặt cắt taluy san nền
+- Tính năng mới: Thiết kế Vuốt nối hiện trạng. 
+- San nền:  Vẽ lưới trục san nền. Vẽ mặt cắt taluy san nền
 - Thiết kế taluy: Thiết kế taluy giật cấp, tạo rãnh thu.
+- Khảo sát: sửa đường tự nhiên theo Pline, vẽ ao mương
+- Sửa một số lỗi cũ còn tồn đọng.
+20.11.2026: v1.0.9
+- Cập nhật: Tính năng siêu cao giờ cho phép lựa chọn vị trí đạt đỉnh siêu cao. Chỉnh sửa tính năng VHC-VB.
+- Sửa lỗi: Phát sinh cọc bị lỗi trùng tên.
+19.11.2026: v1.0.8
+- Tính năng mới: cập nhật bộ tiêu chuẩn áp siêu cao, kèm điều chỉnh nội suy siêu cao, có Xem 3D để dễ hiểu.
+- Cải tiến: tính năng vét bùn - vét hữu cơ được cập nhật thông minh hơn, cho phép pick thủ công, kèm bổ sung hướng dẫn dễ hiểu.
+- Sửa lỗi: Văng Cad khi tính san nền. Sửa lỗi vạch 2.1 tỉ lệ 1:3
+18.11.2026: v1.0.7
+- Tính năng mới: kiểm toán kết cấu áo đường mềm theo TCCS 38:2022/TCĐBVN và mặt đường BTXM theo TCCS 39:2022/TCĐBVN, xuất thuyết minh ra Excel hoặc PDF; Tạo mặt cắt điển hình 3D của tuyến.
+- Hướng dẫn: thêm hướng dẫn bằng hoạt ảnh cho lập mã diện tích và áp khuôn theo hiện trạng.
+- Cải tiến: cấu hình bảng dưới mặt cắt, áp khuôn theo hiện trạng, đường hiện trạng, tạo tuyến và phát sinh cọc.
+16.11.2026: v1.0.6
+- Tính năng mới: cập nhật tính năng Thoát nước mưa, bổ sung hướng dẫn thiết kế trắc ngang bằng hoạt ảnh, cập nhật biên tập NTD. Thêm Menu dạng sơ đồ cây (tab Cài đặt), cho phép đóng mở tool khi khởi động.
+- Giao diện: làm mới thanh tab chính: biểu tượng, nhãn dễ đọc, màu riêng cho từng phân hệ, rê chuột xem tên đầy đủ
+- Sửa lỗi: tắt “Mở TkTool khi khởi động” nhưng bảng vẫn tự mở, lỗi chết cad khi khởi động lần đầu.
+13.11.2026: thêm tính năng biên tập file NTD và phun điểm từ file TXT lên bình đồ. Sửa lỗi nhận sai định dạng file NTD. Chỉnh sửa tính năng MSS và điền độ dốc trắc dọc.
+13.11.2026: sửa lỗi xuất NTD phần mềm khác không đọc được, sửa lỗi xuất KMZ bị lỗi font chữ.
+12.11.2026: thêm tính năng San nền, chỉnh sửa lỗi tính năng tạo file NTD từ bản vẽ trắc dọc - trắc ngang
+08.11.2026: phát hành phiên bản đầu tiên của TKTool, tool đã hỗ trợ đầy đủ các tính năng cần thiết và nâng cao để thiết kế tuyến đường hoàn chỉnh. Thử nghiệm, chưa thu phí
 [/info]
-[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe[/url]`;
+[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe[/url]`;
