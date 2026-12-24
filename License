@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "issued": "2026-12-24T04:36:44Z",
+  "issued": "2026-12-24T04:39:20Z",
   "entries": [
     {
       "id": "*",
@@ -9,7 +9,7 @@
       "plan": "Thử nghiệm"
     }
   ],
-  "sig": "jXJE28x5oG5i9RRJrI1loJAGJdiWZmZlAlo8VqL36531athW64RfoDt+VOD1jggUEDdOEQYCxERGyvntYso9Wg==",
+  "sig": "4g7vjOX5udYhA7nsf5G6krfpudzjmnZBbBSWufi61BrS3JPCN8iEBVxTiMHMzGseNG+HX+by0wo6NZNWy67H5A==",
   "minver": "0",
-  "minsig": "jqUYvyF5XpbEdtNayqhOjE//9ThiRYAPYOJRKQ2TjmSyJBi3+u+Ishf7YtkWb9EQGtrCuxlFrBfOfF+PGc+SRg=="
+  "minsig": "I7ZL5Y5Wu21skKqK3ZVWrEPBm5yruqrGzQTVzY03ZVBFZxhnrBwV1JXeS48NWP++mlAoYFKe8XPPfqaumNLc+g=="
 }
