@@ -1,6 +1,22 @@
-[ver]1.0.20[/ver]
-[date]18.12.2026[/date]
+[ver]1.0.21[/ver]
+[date]24.12.2026[/date]
 [info]
+24.12.2026: v1.0.21
+- Tính năng mới:
++ Thiết kế cống tự do không áp tiêu chuẩn, nhiều độ dốc trên cùng 1 tuyến
++ Thiết kế rãnh tự do không cần hố ga, cửa xả
++ Tích hợp AI hỗ trợ tìm lỗi, tạo mặt cắt điển hình, sửa mặt cắt địa hình, tạo mã diện tích, khối lượng, rà soát lỗi thiết kế... Đừng bắt nó làm hết, nó chỉ là trợ lý hỗ trợ kỹ sư làm tốt hơn thôi nhé!
++ Pick kiểm tra CĐTK/CĐTN (3D View > Mặt bằng tuyến > nhóm Tra cao độ)
+- Cập nhật tính năng:
++ Nâng cấp áp taluy theo địa chất có thêm điều kiện bỏ qua khi địa tầng mỏng
++ Mở rộng cho khuôn áp theo hiện trạng
++ Cho phép chọn nhiều trụ để áp biển báo
+Sửa lỗi:
++ Bấm U rồi REDO không làm lại được khi đang mở TkTool
++ Quét chọn bị vướng chuột khi thêm, loại bỏ dữ liệu bình đồ
++ Cập nhật khuôn đường phải gõ REGEN mới thấy hình mới
++ An toàn dữ liệu hơn khi đổi tuyến, đổi bản vẽ, đổi tên cọc và xóa thiết kế
++ Các lỗi lặt vặt nhỏ nhặt do mọi người góp ý.
 18.12.2026: v1.0.20
 - Tính năng mới:
 + Áp taluy theo địa chất
@@ -94,6 +110,6 @@
 12.11.2026: thêm tính năng San nền, chỉnh sửa lỗi tính năng tạo file NTD từ bản vẽ trắc dọc - trắc ngang
 08.11.2026: phát hành phiên bản đầu tiên của TKTool, tool đã hỗ trợ đầy đủ các tính năng cần thiết và nâng cao để thiết kế tuyến đường hoàn chỉnh. Thử nghiệm, chưa thu phí
 [/info]
-[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.20.exe[/url]
-[sha256]342b55b4fe353815a53f587f3decaf0a3f4b9d4367432a0bb9a36f8130a646ef[/sha256]
-[sig]rnbGdqe+MAtRV4jRsIQNRBWhkmTyzcvrNiR9Sd1mj2oif0GUM9znprmTeOfxFvA2plP1aHOCg7DJMcLMgMSo9w==[/sig]
+[url]https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe[/url]
+[sha256]dc367e7721f03a9eecf103b40c916b535b90f58534b065df4ff34eb4172e4cae[/sha256]
+[sig]zaoueZOhj1VnyhKGSaWmKgR505ACqGHxYiMMPyaZF8HWvY8vuCSwB5swEjWfRW9Dy/QIErpY6z+r1zu/ZuzemQ==[/sig]
