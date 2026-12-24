@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TkTool 1.0.17 - Thiết kế đường, san nền, thoát nước trên AutoCAD</title>
-<meta name="description" content="TkTool: bảng công cụ 14 tab cho AutoCAD 2021 - 2027. Từ điểm cao độ khảo sát đến tim tuyến, trắc dọc, mặt cắt, khối lượng, ghép khung in; thêm san nền, thoát nước mưa TCVN 7957:2023, nút giao, ATGT, mô phỏng 3D.">
+<title>TkTool 1.0.21 - Thiết kế đường, san nền, thoát nước trên AutoCAD</title>
+<meta name="description" content="TkTool: bảng công cụ 15 tab cho AutoCAD 2021 - 2027. Từ điểm khảo sát đến tim tuyến, trắc dọc, mặt cắt, khối lượng, hồ sơ in; san nền, thoát nước, nút giao, ATGT, mô phỏng 3D, trợ lý AI.">
 <meta property="og:title" content="TkTool - Thiết kế đường trọn vẹn ngay trong AutoCAD">
-<meta property="og:description" content="14 tab, một file DWG, AutoCAD 2021 - 2027. Xem hoạt ảnh từng chức năng và thử kéo đường đỏ ngay trên trang.">
+<meta property="og:description" content="15 tab, một file DWG, có AI hỗ trợ. AutoCAD 2021 - 2027.">
+<meta property="og:image" content="https://tktool.vercel.app/assets/img/og.jpg">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,50 +19,94 @@
 
 <nav class="nav">
   <div class="wrap">
-    <a href="#" class="brand"><span class="brand-mark">Tk</span>TkTool <small>v<span class="ver-text">1.0.17</span></small></a>
+    <a href="#" class="brand"><img src="assets/img/icon.png" alt="" width="40" height="40"><span><i>Tk</i>Tool</span> <small>v<span class="ver-text">1.0.21</span></small></a>
     <div class="nav-links">
-      <a href="#studio">Xem hoạt động</a>
-      <a href="#dac-biet">Điểm đặc biệt</a>
-      <a href="#thu-ngay">Thử ngay</a>
-      <a href="#phan-he">14 phân hệ</a>
       <a href="#moi">Có gì mới</a>
+      <a href="#clip">Clip</a>
+      <a href="#studio">Xem hoạt động</a>
+      <a href="#thu-ngay">Thử ngay</a>
+      <a href="#phan-he">15 phân hệ</a>
       <a href="#cai-dat">Cài đặt</a>
     </div>
-    <a class="btn btn-main dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe" download>
+    <a class="btn btn-main dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe" download>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Tải bộ cài</a>
     <button class="nav-burger" aria-label="Mở menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<!-- ============ HERO + CỬA SỔ MÔ PHỎNG ============ -->
+<!-- ============ ĐẦU TRANG: TRÁI TÁO TREO TRÊN CHỒNG BẢN VẼ ============ -->
 <header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <span class="eyebrow"><b>Mới</b>Phiên bản <span class="ver-text">1.0.17</span> &middot; <span class="ver-date">03.12.2026</span></span>
-        <h1>Thiết kế đường <em>trọn vẹn</em><br>ngay trong AutoCAD</h1>
-        <p class="lead">TkTool là bảng công cụ 14 tab gắn vào AutoCAD: từ điểm cao độ khảo sát đến tim tuyến, trắc dọc, mặt cắt, khối lượng và ghép khung in. Kèm san nền, thoát nước mưa, nút giao, an toàn giao thông, mô phỏng 3D. Toàn bộ dữ liệu nằm trong một file DWG.</p>
-        <div class="hero-cta">
-          <a class="btn btn-main btn-lg dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe" download>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Tải TkTool <span class="ver-text">1.0.17</span></a>
-          <a class="btn btn-ghost btn-lg" href="#thu-ngay">Thử kéo đường đỏ</a>
-        </div>
+  <div class="wrap hero-top">
+    <div>
+      <a class="eyebrow" href="#moi"><b>Mới</b>Phiên bản <span class="ver-text">1.0.21</span> &middot; <span class="ver-date">24.12.2026</span></a>
+      <h1>Thiết kế đường <em>trọn vẹn</em> ngay trong AutoCAD</h1>
+      <p class="lead">Từ điểm khảo sát đến tập hồ sơ in. Sửa một chỗ, mọi bản vẽ đổi theo, có AI hỗ trợ.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main btn-lg dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>Tải TkTool <span class="ver-text">1.0.21</span></a>
+        <a class="btn btn-ghost btn-lg" href="#clip" data-clip="Re6J1ytXhXo"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Xem clip</a>
       </div>
-      <div class="hero-facts">
-        <div class="fact"><b>14 tab</b><span>Từ khảo sát đến in ấn, cùng một bảng</span></div>
-        <div class="fact"><b>1 file DWG</b><span>Không có file dữ liệu rời đi kèm</span></div>
-        <div class="fact"><b>AutoCAD 2021 - 2027</b><span>Kể cả Civil 3D, cài một lần</span></div>
-        <div class="fact"><b>TCVN, TCCS</b><span>Trích bảng tra ngay chỗ nhập số</span></div>
-      </div>
+      <ul class="hero-facts"><li><b>15</b> tab</li><li><b>1</b> file DWG</li><li>AutoCAD, Civil 3D <b>2021 - 2027</b></li></ul>
     </div>
+    <div class="stage" id="stage">
+      <svg id="stageSvg" viewBox="0 0 640 620" role="img" aria-label="Trái táo TkTool treo trên chồng năm lớp bản vẽ, dây dọi xuyên qua cùng một cọc"></svg>
+      <button type="button" class="stage-ai" id="stageAi">Vì sao cọc C17 không có taluy phải?<small>Hỏi AI ngay trên bảng</small></button>
+      <div class="stage-lbl" id="stageLbl"></div>
+    </div>
+  </div>
+</header>
 
+<!-- ============ CÓ GÌ MỚI ============ -->
+<section class="sec sec-alt" id="moi">
+  <div class="wrap">
+    <h2 class="big">Có gì mới</h2>
+    <div class="bento">
+      <article class="nw nw-ai" id="nwAi">
+        <div class="nw-cad"></div>
+        <div class="nw-chat"></div>
+        <div class="nw-tx"><span class="v">1.0.21</span><h3>Hỏi bản vẽ bằng tiếng Việt</h3><p>AI tìm lỗi, giải thích, đề xuất. Bạn duyệt rồi mới ghi vào bản vẽ.</p>
+          <div class="nw-act"><a href="#clip" data-clip="2v8mXdbWpw4">Clip AI, 7 phút</a><button type="button" data-go="ai">Mở tab AI</button></div></div>
+      </article>
+      <article class="nw nw-ads"><button type="button" data-go="tuyen" aria-label="Xem tab Tuyến"></button><div class="nw-art" data-art="ads"></div>
+        <div class="nw-tx"><span class="v">1.0.21</span><span class="v try">Thử nghiệm</span><h3>Đưa bản vẽ ADS, TDT về sửa tiếp</h3><p>Tim, cọc, trắc dọc, trắc ngang thành dữ liệu sống.</p></div></article>
+      <article class="nw nw-cong"><button type="button" data-go="thoatnuoc" aria-label="Xem tab Thoát nước"></button><div class="nw-art" data-art="cong"></div>
+        <div class="nw-tx"><span class="v">1.0.21</span><h3>Cống, rãnh tự do</h3><p>Nhiều độ dốc trên một tuyến, không bắt buộc hố ga.</p></div></article>
+      <article class="nw"><button type="button" data-go="matbang" aria-label="Xem tab 3D View"></button><div class="nw-art" data-art="tra"></div>
+        <div class="nw-tx"><span class="v">1.0.21</span><h3>Bấm đâu, biết cao độ đó</h3></div></article>
+      <article class="nw"><button type="button" data-go="matcat" aria-label="Xem tab Mặt cắt"></button><div class="nw-art" data-art="dchat"></div>
+        <div class="nw-tx"><span class="v">1.0.20</span><h3>Taluy theo từng lớp đất</h3></div></article>
+      <article class="nw"><button type="button" data-go="tracdoc" aria-label="Xem tab Trắc dọc"></button><div class="nw-art" data-art="duongdo"></div>
+        <div class="nw-tx"><span class="v">1.0.19</span><h3>Đường đỏ cân bằng đào đắp</h3></div></article>
+    </div>
+    <div class="log"><b>Nhật ký</b><div class="ver-list" id="verList"></div></div>
+    <div class="ver-detail" id="verDetail" hidden></div>
+  </div>
+</section>
+
+<!-- ============ CLIP ============ -->
+<section class="sec sec-dark" id="clip">
+  <div class="wrap">
+    <div class="clip-head"><h2 class="big">Xem làm thật trên AutoCAD</h2><a href="https://www.youtube.com/@thinhba" target="_blank" rel="noopener">Kênh YouTube</a></div>
+    <div class="cinema">
+      <div>
+        <div class="player" id="player"></div>
+        <div class="clip-bar" id="clipBar"></div>
+      </div>
+      <div class="chap"><h3 id="clipTitle"></h3><div class="chap-l" id="clipChap"></div><a id="clipYt" href="https://www.youtube.com/watch?v=Re6J1ytXhXo" target="_blank" rel="noopener">Mở trên YouTube</a></div>
+    </div>
+    <div class="clips" id="clipList"></div>
+  </div>
+</section>
+
+<!-- ============ CỬA SỔ MÔ PHỎNG ============ -->
+<section class="sec" id="studio-sec">
+  <div class="wrap">
+    <h2 class="big">Bấm từng tab để xem nó làm gì</h2>
     <div class="studio" id="studio">
       <div class="cadwin" id="cadwin">
         <div class="cad-title">
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="acad">A</span>
-          <span class="file">Tuyen_QL20.dwg</span>
-          <span class="lbl" style="color:#8D99A6">Bảng TkTool</span>
+          <span class="file">Tuyen_D1.dwg</span>
           <span class="ctrl">
             <button id="btnAuto">Tự chuyển tab: Bật</button>
             <button id="btnReplay"><svg viewBox="0 0 12 12"><path d="M2.5 6a3.5 3.5 0 1 0 1-2.5M2.5 1.5v2.2h2.2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Phát lại</button>
@@ -68,10 +114,11 @@
           </span>
         </div>
         <div class="cad-body">
+          <div class="p-title">TKTOOL - THIẾT KẾ &amp; KHẢO SÁT</div>
           <div class="tabbar" id="tabbar"></div>
           <div class="panel" id="panel"></div>
           <div class="model">
-            <div class="tabs-doc"><span>Start</span><span class="on">Tuyen_QL20.dwg</span></div>
+            <div class="tabs-doc"><span>Start</span><span class="on">Tuyen_D1.dwg</span></div>
             <div class="scene-host" id="host">
               <svg class="scene" id="scene" viewBox="0 0 900 450" preserveAspectRatio="xMidYMid meet"></svg>
               <svg class="viewcube" viewBox="0 0 60 60"><path d="M30 6l20 10v22L30 50 10 38V16z M10 16l20 10 20-10 M30 26v24" fill="none" stroke="#9AA7B5" stroke-width="1.2"/><text x="30" y="58" font-size="7" fill="#9AA7B5" text-anchor="middle">TOP</text></svg>
@@ -90,7 +137,7 @@
 
       <div class="studio-info" id="studioInfo">
         <div class="si-card">
-          <div class="k" id="siTab">Tab DLBĐ</div>
+          <div class="k" id="siTab">Tab AI</div>
           <div class="si-title"><i id="siIcon"></i><h3 id="siName"></h3></div>
           <p id="siDesc"></p>
         </div>
@@ -107,15 +154,12 @@
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- ============ QUY TRÌNH ============ -->
 <section class="sec sec-alt" id="quy-trinh">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">01 / QUY TRÌNH</div><h2>Người mới: đi lần lượt 7 tab là ra hồ sơ một tuyến đường</h2></div>
-      <p>Thanh tab của TkTool xếp theo đúng trình tự thiết kế. Bấm từng bước để xem hoạt ảnh của tab đó; các phân hệ khác dùng lại lưới tam giác, tuyến và cọc đã có.</p>
-    </div>
+    <div class="sec-head rv"><h2>Đi lần lượt 7 tab là ra hồ sơ</h2><p>Thanh tab xếp đúng trình tự thiết kế.</p></div>
     <div class="flow" id="flow"></div>
     <div class="flow-more" id="flowMore"></div>
   </div>
@@ -124,10 +168,7 @@
 <!-- ============ ĐIỂM ĐẶC BIỆT ============ -->
 <section class="sec" id="dac-biet">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">02 / ĐIỂM ĐẶC BIỆT</div><h2>Sáu điều nên biết trước khi dùng TkTool</h2></div>
-      <p>Những điểm khác với cách làm quen thuộc. Nắm được sáu điều này, người mới đỡ mất thời gian dò tìm và tránh làm lại.</p>
-    </div>
+    <div class="sec-head rv"><h2>Sáu điều nên biết</h2><p>Khác với cách làm quen thuộc, biết trước đỡ phải làm lại.</p></div>
     <div class="specials">
       <article class="sp rv">
         <div class="art"><svg viewBox="0 0 340 170">
@@ -137,7 +178,7 @@
           <path d="M108 70H120M220 70H232" class="ln-flow"/>
           <text x="170" y="152" text-anchor="middle" class="cap">Kéo đường đỏ: mặt cắt và khối lượng đổi theo</text>
         </svg></div>
-        <div class="txt"><h3>Sửa một chỗ, các hình liên quan tự cập nhật</h3><p>Tuyến, cọc, trắc dọc, mặt cắt, khối lượng dùng chung một bộ dữ liệu. Kéo đỉnh tuyến, cọc trượt theo; kéo đường đỏ, cao độ thiết kế ở mặt cắt đổi theo.</p><p class="note">Thử ngay ở mục 03 bên dưới.</p></div>
+        <div class="txt"><h3>Sửa một chỗ, các hình liên quan tự cập nhật</h3><p>Tuyến, cọc, trắc dọc, mặt cắt, khối lượng dùng chung một bộ dữ liệu. Kéo đỉnh tuyến, cọc trượt theo; kéo đường đỏ, cao độ thiết kế ở mặt cắt đổi theo.</p><p class="note">Thử ngay bên dưới.</p></div>
       </article>
       <article class="sp rv">
         <div class="art"><svg viewBox="0 0 340 170">
@@ -154,13 +195,13 @@
       <article class="sp rv">
         <div class="art"><svg viewBox="0 0 340 170">
           <rect x="0" y="0" width="340" height="170" class="desk"/>
-          <g class="icon-tk"><rect x="26" y="30" width="40" height="40" rx="8"/><text x="46" y="56" text-anchor="middle">Tk</text><text x="46" y="86" text-anchor="middle" class="cap">TkTool</text></g>
+          <g class="icon-tk"><image href="assets/img/icon.png" x="22" y="24" width="48" height="48"/><text x="46" y="86" text-anchor="middle" class="cap">TkTool</text></g>
           <circle cx="46" cy="50" r="22" class="dbl"/>
           <g class="acadwin"><rect x="104" y="22" width="216" height="128" rx="6"/><rect x="104" y="22" width="216" height="16" rx="6" class="bar"/><rect x="106" y="40" width="16" height="108" class="tb"/><rect x="122" y="40" width="54" height="108" class="pl"/><path d="M188 120C210 110 230 70 260 72S300 56 312 50" class="ln-r"/>
             <g class="tbi"><rect x="108" y="44" width="12" height="8" rx="2"/><rect x="108" y="56" width="12" height="8" rx="2"/><rect x="108" y="68" width="12" height="8" rx="2"/><rect x="108" y="80" width="12" height="8" rx="2"/></g>
           </g>
         </svg></div>
-        <div class="txt"><h3>Mở bằng biểu tượng TkTool trên Desktop</h3><p>Biểu tượng chọn bản AutoCAD và mở kèm bảng TkTool. Mở AutoCAD theo cách thường thì không có TkTool, không ảnh hưởng công việc khác.</p><p class="note">Lỡ đóng bảng: gõ lệnh TKTOOL để mở lại.</p></div>
+        <div class="txt"><h3>Mở bằng trái táo trên Desktop</h3><p>Biểu tượng chọn bản AutoCAD và mở kèm bảng TkTool. Mở AutoCAD theo cách thường thì không có TkTool, không ảnh hưởng công việc khác.</p><p class="note">Lỡ đóng bảng: gõ lệnh TKTOOL để mở lại.</p></div>
       </article>
       <article class="sp rv">
         <div class="art"><svg viewBox="0 0 340 170">
@@ -197,10 +238,7 @@
 <!-- ============ THỬ NGAY ============ -->
 <section class="sec sec-alt" id="thu-ngay">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">03 / THỬ NGAY</div><h2>Tự tay kéo đường đỏ, tự tay tìm chức năng</h2></div>
-      <p>Hai thứ người mới hay hỏi nhất: dữ liệu liên kết với nhau thế nào, và nút nằm ở đâu. Thử trực tiếp trên trang, không cần cài đặt.</p>
-    </div>
+    <div class="sec-head rv"><h2>Thử ngay, không cần cài</h2><p>Kéo đường đỏ, gõ tìm chức năng.</p></div>
     <div class="lab">
       <div class="lab-card rv">
         <div class="lab-top"><h3>Đường đỏ, mặt cắt, khối lượng liên kết</h3><button class="btn btn-ghost" id="labReset" style="height:32px;font-size:13px">Đặt lại</button></div>
@@ -226,23 +264,18 @@
   </div>
 </section>
 
-<!-- ============ 14 PHÂN HỆ ============ -->
+<!-- ============ 15 PHÂN HỆ ============ -->
 <section class="sec" id="phan-he">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">04 / 14 PHÂN HỆ</div><h2>Đúng 14 tab như trên bảng công cụ</h2></div>
-      <p>Thứ tự, tên và màu giống thanh tab trong AutoCAD, để nhìn web là nhận ra ngay trong phần mềm. Bấm một thẻ để xem hoạt ảnh của tab đó.</p>
-    </div>
+    <div class="sec-head rv"><h2>15 tab, đã xem <span id="seenN">0</span></h2><p>Màu và biểu tượng giống hệt trong AutoCAD.</p></div>
+    <div class="seen-bar" id="seenBar"></div>
     <div class="mods" id="mods"></div>
   </div>
 </section>
 
 <section class="sec sec-dark" id="tieu-chuan">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">05 / TIÊU CHUẨN</div><h2>Tính theo tiêu chuẩn, ghi rõ điều khoản</h2></div>
-      <p>Không tự đặt giới hạn cho vừa ý. Giá trị lấy từ bảng tra của tiêu chuẩn, trích tên và mục ngay trên giao diện và trong thuyết minh xuất ra.</p>
-    </div>
+    <div class="sec-head rv"><h2>Tính theo tiêu chuẩn, ghi rõ điều khoản</h2><p>Tên và mục hiện ngay chỗ nhập số.</p></div>
     <div class="stds">
       <div class="std rv"><b>TCVN 7957:2023</b><span>Thoát nước, mạng lưới và công trình bên ngoài</span><small>Th.Nước</small></div>
       <div class="std rv"><b>TCVN 4054:2005</b><span>Đường ô tô, yêu cầu thiết kế: siêu cao, mở rộng, mặt cắt</span><small>Tuyến, M.Cắt</small></div>
@@ -256,37 +289,20 @@
   </div>
 </section>
 
-<!-- ============ CÓ GÌ MỚI ============ -->
-<section class="sec sec-alt" id="moi">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">06 / CÓ GÌ MỚI</div><h2>Cập nhật liên tục, đọc trực tiếp từ máy chủ phát hành</h2></div>
-      <p>Danh sách dưới đây lấy từ cùng tệp mà TkTool dùng để báo phiên bản mới, nên luôn khớp với bản bạn tải về.</p>
-    </div>
-    <div class="news rv">
-      <div class="ver-list" id="verList"></div>
-      <div class="ver-detail" id="verDetail"></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CÀI ĐẶT ============ -->
 <section class="sec" id="cai-dat">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="sec-no">07 / CÀI ĐẶT</div><h2>Ba bước là chạy</h2></div>
-      <p>Bộ cài tự nhận AutoCAD trên máy và chép đúng bản. Không phải gõ NETLOAD, không phải thêm Startup Suite.</p>
-    </div>
+    <div class="sec-head rv"><h2>Ba bước là chạy</h2><p>Bộ cài tự nhận AutoCAD trên máy.</p></div>
     <div class="install">
       <div class="ins rv"><span class="num">01</span>
         <div class="art"><svg viewBox="0 0 300 120"><rect x="70" y="36" width="160" height="40" rx="9" class="ib"/><path d="M122 48v12M116 55l6 6 6-6M114 66h16" class="iw"/><text x="138" y="61" class="ibt">Tải bộ cài</text><g class="i-drop"><rect x="112" y="84" width="76" height="22" rx="4" class="if"/><text x="150" y="99" text-anchor="middle" class="ift">.exe</text></g></svg></div>
-        <h3>Tải bộ cài</h3><p>Bấm nút tải, nhận tệp <b class="dl-name">TkTool_V1.0.17.exe</b> từ kho phát hành chính thức trên GitHub.</p></div>
+        <h3>Tải bộ cài</h3><p>Bấm nút tải, nhận tệp <b class="dl-name">TkTool_V1.0.21.exe</b> từ kho phát hành chính thức trên GitHub.</p></div>
       <div class="ins rv"><span class="num">02</span>
         <div class="art"><svg viewBox="0 0 300 120"><rect x="50" y="24" width="200" height="74" rx="8" class="iwin"/><text x="64" y="46" class="it">Đang cài TkTool...</text><rect x="64" y="58" width="172" height="8" rx="4" class="ip0"/><rect x="64" y="58" width="172" height="8" rx="4" class="ip"/><text x="64" y="86" class="is">Chờ AutoCAD đóng, chép 2 bản</text></svg></div>
         <h3>Chạy bộ cài</h3><p>Đóng AutoCAD rồi chạy tệp vừa tải. Nếu AutoCAD đang mở, bộ cài chờ đến khi đóng mới chép file.</p></div>
       <div class="ins rv"><span class="num">03</span>
-        <div class="art"><svg viewBox="0 0 300 120"><g class="icon-tk"><rect x="40" y="30" width="40" height="40" rx="8"/><text x="60" y="56" text-anchor="middle">Tk</text></g><circle cx="60" cy="50" r="22" class="dbl"/><path d="M98 50h40M130 44l8 6-8 6" class="iarr"/><rect x="156" y="20" width="120" height="80" rx="6" class="iwin"/><rect x="158" y="34" width="10" height="64" class="tb"/><rect x="168" y="34" width="30" height="64" class="pl"/><text x="208" y="70" class="is">TKTOOL</text></svg></div>
-        <h3>Mở bằng biểu tượng TkTool</h3><p>Nhấp đúp biểu tượng TkTool trên Desktop, chọn bản AutoCAD. Bảng TkTool hiện bên cạnh vùng vẽ.</p></div>
+        <div class="art"><svg viewBox="0 0 300 120"><g class="icon-tk"><image href="assets/img/icon.png" x="34" y="24" width="52" height="52"/></g><circle cx="60" cy="50" r="22" class="dbl"/><path d="M98 50h40M130 44l8 6-8 6" class="iarr"/><rect x="156" y="20" width="120" height="80" rx="6" class="iwin"/><rect x="158" y="34" width="10" height="64" class="tb"/><rect x="168" y="34" width="30" height="64" class="pl"/><text x="208" y="70" class="is">TKTOOL</text></svg></div>
+        <h3>Mở bằng trái táo</h3><p>Nhấp đúp biểu tượng trái táo TkTool trên Desktop, chọn bản AutoCAD. Bảng TkTool hiện bên cạnh vùng vẽ.</p></div>
     </div>
     <div class="req">
       <div class="rv"><b>Windows 10, 11</b>64-bit</div>
@@ -309,22 +325,22 @@
 <section class="sec sec-dark" id="lien-he">
   <div class="wrap contact">
     <div class="rv">
-      <div class="sec-no">08 / HỖ TRỢ</div>
-      <h2 style="margin-top:10px">Cần hỏi thêm? Vào nhóm Zalo hỗ trợ.</h2>
+      
+      <img class="ct-apple" src="assets/img/tao.png" alt="" width="386" height="436" loading="lazy"><h2>Cần hỏi thêm? Vào nhóm Zalo hỗ trợ.</h2>
       <p>Nhóm Zalo là nơi báo lỗi, góp ý tính năng và nhận tin phiên bản mới sớm nhất. Video hướng dẫn thực hành đăng trên YouTube.</p>
       <div class="hero-cta">
-        <a class="btn btn-main btn-lg dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe" download>Tải TkTool <span class="ver-text">1.0.17</span></a>
+        <a class="btn btn-main btn-lg dl-link" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe" download>Tải TkTool <span class="ver-text">1.0.21</span></a>
         <a class="btn btn-ghost btn-lg" href="https://zalo.me/g/et0j5tfzxhonr87cis5o" target="_blank" rel="noopener">Nhóm Zalo hỗ trợ</a>
       </div>
     </div>
     <div class="titleblock rv">
       <div class="wide"><small>Phần mềm</small><b>TkTool - Bộ công cụ thiết kế hạ tầng trên AutoCAD</b></div>
       <div><small>Tác giả</small><b>Lương Thịnh Bá</b></div>
-      <div><small>Phiên bản</small><b><span class="ver-text">1.0.17</span> - <span class="ver-date">03.12.2026</span></b></div>
+      <div><small>Phiên bản</small><b><span class="ver-text">1.0.21</span> - <span class="ver-date">24.12.2026</span></b></div>
       <div><small>Zalo</small><a href="https://zalo.me/0788753235" target="_blank" rel="noopener">0788 753 235</a></div>
       <div><small>Nhóm Zalo</small><a href="https://zalo.me/g/et0j5tfzxhonr87cis5o" target="_blank" rel="noopener">Tham gia nhóm</a></div>
       <div class="last"><small>YouTube</small><a href="https://www.youtube.com/@thinhba" target="_blank" rel="noopener">youtube.com/@thinhba</a></div>
-      <div class="last"><small>Tải về</small><a class="dl-link dl-name" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.17.exe" download>TkTool_V1.0.17.exe</a></div>
+      <div class="last"><small>Tải về</small><a class="dl-link dl-name" href="https://raw.githubusercontent.com/thinhba/TKTool/main/Releases/TkTool_V1.0.21.exe" download>TkTool_V1.0.21.exe</a></div>
     </div>
   </div>
 </section>
@@ -333,6 +349,9 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/scenes.js"></script>
+<script src="assets/ai.js"></script>
+<script src="assets/hero.js"></script>
+<script src="assets/news.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -32,8 +32,6 @@
 
 /* 3. biểu tượng TkTool mở AutoCAD */
 .desk { fill: #EAF0F6; }
-.icon-tk rect { fill: #212830; }
-.icon-tk text { font-size: 14px; font-weight: 800; fill: #fff; }
 .icon-tk text.cap { font-size: 10px; fill: #334155; font-weight: 600; }
 .dbl { fill: none; stroke: #1565C0; stroke-width: 2; opacity: 0; transform-origin: 46px 50px; animation: dbl 5s ease-out infinite; }
 .ins .dbl { transform-origin: 60px 50px; }
@@ -98,4 +96,4 @@
 @keyframes prog { 0% { transform: scaleX(0); } 75%, 100% { transform: scaleX(1); } }
 .iarr { fill: none; stroke: #94A3B8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ins .tb { fill: #E3E8EE; } .ins .pl { fill: #EEF2F6; }
-.ins .icon-tk text { font-size: 14px; }
+
