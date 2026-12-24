@@ -494,6 +494,16 @@ h2.big { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -1.2px; line-heigh
 .poster .pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 26px 0 20px; border-radius: 40px; background: var(--red); color: #fff; font: 700 17px var(--mono); box-shadow: 0 16px 34px -10px rgba(0,0,0,.7); transition: transform .2s; }
 .poster .pl svg { width: 28px; height: 28px; fill: #fff; }
 .poster:hover .pl { transform: translate(-50%,-50%) scale(1.07); }
+.cho { position: absolute; inset: 0; display: grid; place-items: center; background: #0B1118; color: #fff; text-align: center; }
+.cho > img { opacity: .28; }
+.cho-box { position: relative; padding: 16px; display: grid; justify-items: center; gap: 6px; }
+.cho-box b { font-size: 19px; letter-spacing: -.3px; } .cho-box p { font-size: 14.5px; color: #C6D1DC; }
+.quay { width: 38px; height: 38px; margin-bottom: 6px; border-radius: 50%; border: 3px solid rgba(255,255,255,.22); border-top-color: var(--red); animation: quay .9s linear infinite; }
+@keyframes quay { to { transform: rotate(360deg); } }
+.cho[data-kieu="hong"] .quay, .cho[data-kieu="tai"] .cho-nut { display: none; }
+.cho-nut { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.cho-nut > * { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 8px; color: #fff; background: rgba(255,255,255,.14); }
+.cho-nut button { background: var(--red); } .cho-nut > *:hover { filter: brightness(1.15); }
 .clip-bar { display: flex; gap: 3px; margin-top: 12px; }
 .clip-bar button { flex: 1 1 0; min-width: 4px; height: 20px; position: relative; }
 .clip-bar button::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 6px; border-radius: 3px; background: #33475C; transition: background .15s, top .15s, height .15s; }
@@ -504,8 +514,8 @@ h2.big { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -1.2px; line-heigh
 .chap-l button { display: flex; gap: 12px; width: 100%; text-align: left; padding: 7px 8px; border-radius: 7px; font-size: 14px; color: #C6D1DC; }
 .chap-l button:hover { background: #1B2735; color: #fff; } .chap-l button.on { background: #1B2735; color: #fff; box-shadow: inset 3px 0 0 var(--red); }
 .chap-l time { font: 500 12.5px/1.7 var(--mono); color: #7CC4FA; min-width: 42px; }
-.clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
-.clip { position: relative; display: flex; flex-direction: column; text-align: left; border-radius: 11px; }
+.clips { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 56px) / 4.3); gap: 14px; margin: 17px -5px 0; padding: 5px 5px 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 5px; scrollbar-width: thin; scrollbar-color: #33475C transparent; }
+.clip { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; text-align: left; border-radius: 11px; }
 .clip img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 11px; display: block; opacity: .72; transition: opacity .2s; outline: 3px solid transparent; outline-offset: 2px; }
 .clip:hover img, .clip.on img { opacity: 1; } .clip.on img { outline-color: var(--red); }
 .clip b { display: block; font-size: 14.5px; margin-top: 9px; }
@@ -571,7 +581,8 @@ h2.big { font-size: clamp(28px, 3.6vw, 44px); letter-spacing: -1.2px; line-heigh
   .nw-ai .nw-tx, .nw-chat { grid-column: auto; grid-row: auto; } .nw-ai .nw-tx { order: 3; }
   .nw-ai .nw-tx h3 { font-size: 22px; }
   .log { flex-direction: column; align-items: stretch; gap: 6px; }
-  .clips { grid-template-columns: 1fr 1fr; }
+  .clips { grid-auto-columns: 44%; }
+  .cho-box { padding: 8px; gap: 3px; } .cho-box b { font-size: 16px; } .cho-box p { font-size: 13px; } .quay { width: 26px; height: 26px; margin-bottom: 2px; } .cho-nut { margin-top: 5px; } .cho-nut > * { font-size: 13px; padding: 7px 12px; }
   .clip-head { flex-direction: column; gap: 0; margin-bottom: 18px; } .clip-head h2 { margin-bottom: 6px; }
   .scene-host { flex: none; aspect-ratio: 2 / 1; }
   .studio-info { grid-template-columns: 1fr; }

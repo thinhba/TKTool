@@ -131,26 +131,77 @@
   function initClips() {
     const host = document.getElementById('player'); if (!host) return;
     const list = document.getElementById('clipList'), chap = document.getElementById('clipChap'), bar = document.getElementById('clipBar'), ttl = document.getElementById('clipTitle'), yt = document.getElementById('clipYt');
-    const mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); let cur = TK.clips[0];
-    list.innerHTML = TK.clips.map((c, i) => `<button type="button" class="clip" data-i="${i}"><img src="assets/img/clip-${c.id}-s.jpg" alt="" width="400" height="225" loading="lazy"><span class="len">${mm(c.len)}</span><b>${c.short}</b></button>`).join('');
+    const mm = s => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0'); let cur = null, dung = false;
+    const h = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sanCo = new Set(TK.clips.map(c => c.id));   // clip có ảnh bìa lưu sẵn trên trang, clip mới lấy ảnh của YouTube
+    const anh = (c, nho) => sanCo.has(c.id) ? `assets/img/clip-${c.id}${nho ? '-s' : ''}.jpg` : `https://i.ytimg.com/vi/${c.id}/${nho ? 'mqdefault' : 'maxresdefault'}.jpg`;
+    const veList = () => {
+      list.innerHTML = TK.clips.map((c, i) => `<button type="button" class="clip${c === cur ? ' on' : ''}" data-i="${i}"><img src="${anh(c, true)}" alt="" width="400" height="225" loading="lazy">${c.len ? `<span class="len">${mm(c.len)}</span>` : ''}<b>${h(c.short)}</b></button>`).join('');
+    };
     const mark = k => [chap, bar].forEach(p => p.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === k)));
+    // Khung chờ: che khung YouTube cho tới khi clip thật sự chạy, mạng chậm hoặc mất thì báo rõ
+    const CHAM = 8000, HONG = 22000; let wait = null;
+    const stop = () => { if (wait) { wait.t.forEach(clearTimeout); clearInterval(wait.hoi); wait = null; } };
     function play(sec, k) {
-      host.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${cur.id}?autoplay=1&rel=0&start=${sec}" title="${cur.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      yt.href = `https://www.youtube.com/watch?v=${cur.id}&t=${sec}s`; mark(k);
+      dung = true; stop(); mark(k); yt.href = `https://www.youtube.com/watch?v=${cur.id}&t=${sec}s`;
+      host.innerHTML = `<div class="cho" role="status"><img src="${anh(cur)}" alt=""><div class="cho-box"><i class="quay"></i><b></b><p></p><div class="cho-nut"><button type="button">Thử lại</button><a href="${yt.href}" target="_blank" rel="noopener">Mở trên YouTube</a></div></div></div>`;
+      const cho = host.firstChild;
+      const bao = (kieu, b, p) => { cho.dataset.kieu = kieu; cho.querySelector('b').textContent = b; cho.querySelector('p').textContent = p; };
+      cho.querySelector('button').addEventListener('click', () => play(sec, k));
+      const mat = () => bao('hong', 'Máy đang mất mạng', 'Có mạng lại, clip tự tải tiếp.');
+      if (navigator.onLine === false) { mat(); wait = { t: [], lai: () => play(sec, k) }; return; }
+      bao('tai', 'Đang tải clip', 'Clip phát từ YouTube, chờ vài giây.');
+      const f = document.createElement('iframe'), w = wait = { f, t: [], lai: () => play(sec, k) };
+      f.title = cur.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = `https://www.youtube-nocookie.com/embed/${cur.id}?autoplay=1&rel=0&start=${sec}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      host.insertBefore(f, cho);
+      w.xong = () => { cho.remove(); stop(); };
+      // Hỏi khung YouTube đã sẵn sàng chưa; trang báo lỗi của trình duyệt thì không trả lời
+      w.hoi = setInterval(() => { try { f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', 'https://www.youtube-nocookie.com'); } catch (e) { /* khung chưa mở */ } }, 400);
+      w.t.push(setTimeout(() => bao('cham', 'Mạng đang chậm', 'Clip vẫn đang tải, chờ thêm chút.'), CHAM));
+      w.t.push(setTimeout(() => bao('hong', 'Chưa vào được YouTube', 'Kiểm tra lại mạng rồi bấm Thử lại.'), HONG));
     }
+    window.addEventListener('message', e => {
+      if (!wait || !wait.f || e.source !== wait.f.contentWindow) return;
+      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!d || !d.event) return;
+      const st = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState;
+      if (st === 1 || st === 2 || d.event === 'onError') { wait.xong(); return; }
+      // YouTube đã trả lời mà chưa tự phát (trình duyệt chặn tự phát): mở khung để người xem tự bấm
+      if (!wait.san) { wait.san = true; wait.t.push(setTimeout(wait.xong, 4000)); }
+    });
+    window.addEventListener('online', () => { if (wait && host.querySelector('.cho')) wait.lai(); });
+    window.addEventListener('offline', () => {
+      const c = host.querySelector('.cho'); if (!wait || !c) return;
+      const lai = wait.lai; stop(); wait = { t: [], lai };
+      c.dataset.kieu = 'hong'; c.querySelector('b').textContent = 'Máy đang mất mạng'; c.querySelector('p').textContent = 'Có mạng lại, clip tự tải tiếp.';
+    });
     function show(i) {
-      cur = TK.clips[i]; ttl.textContent = cur.title; yt.href = 'https://www.youtube.com/watch?v=' + cur.id;
+      stop(); cur = TK.clips[i]; ttl.textContent = cur.title; yt.href = 'https://www.youtube.com/watch?v=' + cur.id;
       list.querySelectorAll('.clip').forEach((b, k) => b.classList.toggle('on', k === i));
-      host.innerHTML = `<button type="button" class="poster" aria-label="Phát clip ${cur.title}"><img src="assets/img/clip-${cur.id}.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${mm(cur.len)}</span></button>`;
+      host.innerHTML = `<button type="button" class="poster" aria-label="Phát clip ${h(cur.title)}"><img src="${anh(cur)}" alt="" width="1280" height="720" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${cur.len ? mm(cur.len) : 'Phát'}</span></button>`;
+      // Video không có ảnh cỡ lớn thì YouTube trả ảnh xám 120 px
+      const bia = host.querySelector('img'), nhoHon = () => { bia.onload = bia.onerror = null; bia.src = `https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg`; };
+      if (!sanCo.has(cur.id)) { bia.onerror = nhoHon; bia.onload = () => { if (bia.naturalWidth <= 120) nhoHon(); }; }
       host.firstChild.addEventListener('click', () => play(0, 0));
-      chap.innerHTML = cur.chap.map((c, k) => `<button type="button" data-k="${k}"><time>${mm(c[0])}</time><span>${c[1]}</span></button>`).join(''); chap.scrollTop = 0;
-      bar.innerHTML = cur.chap.map((c, k) => `<button type="button" data-k="${k}" style="flex-grow:${(k + 1 < cur.chap.length ? cur.chap[k + 1][0] : cur.len) - c[0]}" title="${mm(c[0])} ${c[1]}" aria-label="${c[1]}" tabindex="-1"></button>`).join('');
+      chap.innerHTML = cur.chap.map((c, k) => `<button type="button" data-k="${k}"><time>${mm(c[0])}</time><span>${h(c[1])}</span></button>`).join(''); chap.scrollTop = 0;
+      bar.innerHTML = cur.chap.map((c, k) => `<button type="button" data-k="${k}" style="flex-grow:${(k + 1 < cur.chap.length ? cur.chap[k + 1][0] : cur.len || c[0] * (k + 1) / (k || 1)) - c[0]}" title="${mm(c[0])} ${h(c[1])}" aria-label="${h(c[1])}" tabindex="-1"></button>`).join('');
     }
     const jump = e => { const b = e.target.closest('[data-k]'); if (b) play(cur.chap[+b.dataset.k][0], +b.dataset.k); };
     chap.addEventListener('click', jump); bar.addEventListener('click', jump);
-    list.addEventListener('click', e => { const b = e.target.closest('.clip'); if (b) show(+b.dataset.i); });
-    document.querySelectorAll('[data-clip]').forEach(a => a.addEventListener('click', () => { show(TK.clips.findIndex(c => c.id === a.dataset.clip)); }));
-    show(0);
+    list.addEventListener('click', e => { const b = e.target.closest('.clip'); if (b) { dung = true; show(+b.dataset.i); } });
+    document.querySelectorAll('[data-clip]').forEach(a => a.addEventListener('click', () => { const i = TK.clips.findIndex(c => c.id === a.dataset.clip); if (i >= 0) { dung = true; show(i); } }));
+    veList(); show(0);
+
+    // Lấy clip mới của kênh; không đọc được thì giữ danh sách ghi sẵn
+    fetch((/\.github\.io$/.test(location.hostname) ? 'https://tktool.vercel.app' : '') + '/api/clips').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+      const cu = new Map(TK.clips.map(c => [c.id, c])), moi = d.clips.map(c => cu.get(c.id) || c), co = new Set(d.co), daCo = new Set(moi.map(c => c.id));
+      // Clip ghi sẵn mà kênh không còn liệt kê: quá cũ so với danh sách thì giữ, còn trong khoảng ngày thì đã bị gỡ
+      TK.clips.forEach(c => { if (!daCo.has(c.id) && (co.has(c.id) || c.pub < d.tu.slice(0, 10))) moi.push(c); });
+      if (!moi.length) return;
+      TK.clips = moi; veList();
+      if (!dung && cur !== moi[0]) show(0);
+    }).catch(() => { /* giữ danh sách ghi sẵn */ });
   }
   window.TKNews = go => { runNews(go); initClips(); };
 })();
